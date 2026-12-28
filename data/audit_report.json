@@ -1,0 +1,267 @@
+{
+  "checked_by_calculation": [
+    {
+      "claim": "Interaction kernel argument in SDE for particle k uses consistent particle indices",
+      "flag_note": "Printed Eq. (1.3) writes K((1/R)(X_i - X_j)) with unbound index j instead of k (X_i - X_k). Inclusion of i=k in the sum is harmless because nabla_{V_k}(V_k . V_k) = P_{V_k^perp} V_k = 0 identically.",
+      "flagged": true,
+      "printed_location": "p. 1, Eq. (1.3) (PDF PNG visually inspected)",
+      "printed_values": {
+        "lhs_index": "k",
+        "printed_kernel_second_index": "j",
+        "sum_index": "i"
+      },
+      "recomputed_value": {
+        "expected_kernel_second_index": "k",
+        "self_term_i_eq_k_vanishes": true
+      },
+      "relative_residual": 1.0,
+      "source": "arXiv:2604.05927v1 (Bouin & Frouvelle, 2026)"
+    },
+    {
+      "claim": "Cone radius in pointwise L^infty estimate Eq. (1.5) is nonnegative on s in [0, t]",
+      "flag_note": "Eq. (1.5) prints B(x, s-t) in both subscripts, which is negative for 0 <= s < t. Section 2's proof writes the correct radius B(x_0, t_0 - s).",
+      "flagged": true,
+      "printed_location": "p. 2, Theorem 1.1, Eq. (1.5) vs Section 2 proof",
+      "printed_values": {
+        "printed_expr": "B(x, s-t)",
+        "sample_s": 0.5,
+        "sample_t": 1.0
+      },
+      "recomputed_value": {
+        "correct_radius_at_midpoint": 0.5,
+        "printed_radius_at_midpoint": -0.5
+      },
+      "relative_residual": 2.0,
+      "source": "arXiv:2604.05927v1 (Bouin & Frouvelle, 2026)"
+    },
+    {
+      "claim": "Sharpness of nonnegative L^infty existence time T < sqrt(d)/((d-1)||f^0||_inf)",
+      "flag_note": "Using the sharp hemisphere bound |J[f]| <= alpha_d ||f||_inf for nonnegative f >= 0 extends guaranteed existence time by 2.221x (d=2), 2.309x (d=3), 2.356x (d=4), and sqrt(2*pi)=2.507x as d->inf, uniformly for all R >= 0.",
+      "flagged": true,
+      "printed_location": "p. 2, Theorem 1.1 & Eq. (1.11)",
+      "printed_values": {
+        "dims_checked": [
+          2,
+          3,
+          4
+        ],
+        "flux_bound_printed": "||f||_inf / sqrt(d)"
+      },
+      "recomputed_value": {
+        "asymptotic_d_inf_limit": 2.506628,
+        "improvement_factor_nonneg_over_printed": {
+          "d=2": 2.221441,
+          "d=3": 2.309401,
+          "d=4": 2.356194
+        }
+      },
+      "relative_residual": 1.356194,
+      "source": "arXiv:2604.05927v1 (Bouin & Frouvelle, 2026)"
+    },
+    {
+      "claim": "Compare d=2 Sobolev threshold s > 7/8 against general d>=3 formula d/2 - 1/4 evaluated at d=2",
+      "flag_note": "Explicitly separated by the authors: d=2 requires s > 7/8 (1/8 higher than 3/4) due to the critical 2D Sobolev embedding gap below d/2 = 1.",
+      "flagged": true,
+      "printed_location": "p. 3, Theorems 1.2 and 1.3",
+      "printed_values": {
+        "d2_printed": "7/8",
+        "d_ge_3_formula": "d/2 - 1/4"
+      },
+      "recomputed_value": {
+        "d2_from_general_formula": 0.75,
+        "d2_printed_threshold": 0.875,
+        "excess": 0.125
+      },
+      "relative_residual": 0.166667,
+      "source": "arXiv:2604.05927v1 (Bouin & Frouvelle, 2026)"
+    },
+    {
+      "claim": "Evaluate Eq. (23) convergence factor exp(2 T exp(eps^{-d}) eps^{-(2d+1)}) / sqrt(N) at d=2, T=1, c=1, eps=(log log N)^{-1/d}",
+      "flag_note": "Confirms Diez's own Remark 2.3 caveat quantitatively: at N=1e80, eps=(log log N)^{-1/2}=0.438 yet the bound factor is still ~10^{9902} >> 1 (a much smaller prefactor in front of (log log N)^{-1/d} is required for Eq. (23) to dip below 1).",
+      "flagged": true,
+      "printed_location": "Theorem 2 Eq. (23) & Remark 2.3",
+      "printed_values": {
+        "T": 1.0,
+        "c": 1.0,
+        "d": 2,
+        "scaling": "eps_N = (log log N)^{-1/d}"
+      },
+      "recomputed_value": {
+        "N=1e12": {
+          "eps": 0.548909,
+          "log10_LHS": 475.625
+        },
+        "N=1e80": {
+          "eps": 0.437853,
+          "log10_LHS": 9902.057
+        }
+      },
+      "relative_residual": 9902.057,
+      "source": "arXiv:1908.00293v2 (Diez, 2020)"
+    },
+    {
+      "claim": "Check whether strong relative-entropy scaling beta < d/(2(d+2)) covers optimal AMISE scaling beta* = d/(d+4)",
+      "flag_note": "Relative-entropy scaling beta < d/(2(d+2)) is strictly below beta* = d/(d+4) for all d >= 1, whereas Oelschlager's weak-limit range d/(d+2) strictly contains beta* for all d >= 1.",
+      "flagged": true,
+      "printed_location": "Sec. 1 (Oelschlager beta < d/(d+2)) & Theorem 4 / Sec. 2.1 (beta < d/(2(d+2)))",
+      "printed_values": {
+        "beta_AMISE_star": "d/(d+4)",
+        "beta_chh_max": "d/(2*(d+2))",
+        "beta_oelschlager_max": "d/(d+2)"
+      },
+      "recomputed_value": {
+        "d=2": {
+          "beta_AMISE_star": 0.333333,
+          "beta_chh_upper": 0.25,
+          "beta_oelschlager_upper": 0.5,
+          "chh_covers_AMISE": false,
+          "oelschlager_covers_AMISE": true
+        },
+        "d=3": {
+          "beta_AMISE_star": 0.428571,
+          "beta_chh_upper": 0.3,
+          "beta_oelschlager_upper": 0.6,
+          "chh_covers_AMISE": false,
+          "oelschlager_covers_AMISE": true
+        },
+        "d=4": {
+          "beta_AMISE_star": 0.5,
+          "beta_chh_upper": 0.333333,
+          "beta_oelschlager_upper": 0.666667,
+          "chh_covers_AMISE": false,
+          "oelschlager_covers_AMISE": true
+        },
+        "d=5": {
+          "beta_AMISE_star": 0.555556,
+          "beta_chh_upper": 0.357143,
+          "beta_oelschlager_upper": 0.714286,
+          "chh_covers_AMISE": false,
+          "oelschlager_covers_AMISE": true
+        }
+      },
+      "relative_residual": 0.083333,
+      "source": "arXiv:2311.01980v2 (Chen, Holzinger & Huo, 2024/2025)"
+    },
+    {
+      "claim": "Check whether N R^{2d} -> inf (beta < 1/2) contains AMISE-optimal radius beta* = d/(d+4) across dimensions",
+      "flag_note": "N R^{2d} -> inf covers beta* in d=2,3, hits exact boundary at d=4 (beta*=1/2), and strictly excludes the MSE-optimal interaction radius for all d >= 5.",
+      "flagged": true,
+      "printed_location": "Issue #9314 body (Result & Notes)",
+      "printed_values": {
+        "beta_max": 0.5,
+        "regime": "N * R^{2d} -> inf"
+      },
+      "recomputed_value": {
+        "d=2": {
+          "beta_9314_max": 0.5,
+          "beta_AMISE_star": 0.333333,
+          "covers_AMISE": true
+        },
+        "d=3": {
+          "beta_9314_max": 0.5,
+          "beta_AMISE_star": 0.428571,
+          "covers_AMISE": true
+        },
+        "d=4": {
+          "beta_9314_max": 0.5,
+          "beta_AMISE_star": 0.5,
+          "covers_AMISE": false
+        },
+        "d=5": {
+          "beta_9314_max": 0.5,
+          "beta_AMISE_star": 0.555556,
+          "covers_AMISE": false
+        },
+        "d=6": {
+          "beta_9314_max": 0.5,
+          "beta_AMISE_star": 0.6,
+          "covers_AMISE": false
+        }
+      },
+      "relative_residual": 0.055556,
+      "source": "OpenRSI Physics Commons Issue #9314 (PC-2092, N R^{2d} -> inf)"
+    },
+    {
+      "claim": "Test plugging shrinking kernel K_R (||nabla K_R||_inf ~ R^{-(d+1)}) into Gronwall bound exp(L_R T) N^{-1/2} at d=2, N=1e12, R=R*=N^{-1/6}",
+      "flag_note": "Naive substitution of K_R into Lipschitz Gronwall coupling gives exp(O(N^{1/2})) ~ 10^{434294} at N=1e12, completely swamping N^{-1/2}=10^{-6}; only R_N >= (log N)^{-1/(d+1)} survives.",
+      "flagged": true,
+      "printed_location": "Theorem 1 & Theorem 2 (Sznitman synchronous coupling)",
+      "printed_values": {
+        "N": 1000000000000.0,
+        "R_star_AMISE": 0.01,
+        "d": 2
+      },
+      "recomputed_value": {
+        "R_star_inv_cubed": 1000000.0,
+        "log10_N_half": 6.0,
+        "log10_exp_L_R": 434294.482
+      },
+      "relative_residual": 434288.482,
+      "source": "arXiv:1102.1325v1 (Bolley, Canizo & Carrillo, 2012)"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "note": "Primary card source. PDF p.1 prints 'Date: April 8, 2026.' with arXiv side-stamp '7 Apr 2026' (arXiv HTML LaTeXML rebuild prints 'August 24, 2026'). PDF refs place Hsu as [16] and Herau as [17] (swapped relative to HTML build numbering). Proves L^infty local Cauchy theory (Thm 1.1), H^{s,0} local well-posedness (Thm 1.2), and global stability below rho=d (Thm 1.3); leaves the N R^d -> inf moderate-interaction limit open.",
+      "source": "arXiv:2604.05927v1 (Bouin & Frouvelle, 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Appl. Math. Lett. 25, 339-343 (2012). Fixed Lipschitz bounded kernel K; adapts Sznitman coupling on R^d x S^{d-1} giving E[|X_t^i - X_t^{bar,i}|^2 + |V_t^i - V_t^{bar,i}|^2] <= C/N.",
+      "source": "arXiv:1102.1325v1 (Bolley, Canizo & Carrillo, 2012)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Electron. J. Probab. 25, Paper No. 90 (2020). PDMP jump-orientation particles on R^d x M; Theorem 2 requires double-exponentially slow shrinking range eps_N ~ (log log N)^{-1/d} in Vicsek case.",
+      "source": "arXiv:1908.00293v2 (Diez, 2020)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Local Cauchy theory for general/normalized Vicsek kinetic equations and mean-field limit for regularized fixed-kernel particle system; Appendix A.2 documents Stratonovich-to-Ito conversion.",
+      "source": "arXiv:2004.00883v3 (Briant, Diez & Merino-Aceituno, 2021)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Global weak solutions for Kolmogorov-Vicsek type equations with orientational interactions (nonlocal smooth kernel setting).",
+      "source": "arXiv:1502.00293v4 (Gamba & Kang, 2016)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Arch. Ration. Mech. Anal. (2018). Spatially homogeneous Kolmogorov-Vicsek gradient flow and exponential convergence to Fisher-von Mises equilibria.",
+      "source": "arXiv:1509.02599v1 (Figalli, Kang & Morales, 2018)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "SIAM J. Math. Anal. 44(2), 791-826 (2012). Spatially homogeneous dipolar Fokker-Planck equation on S^{d-1}; global C^inf solutions, phase transition at critical threshold, exponential/algebraic convergence.",
+      "source": "arXiv:1101.2380v1 (Frouvelle & Liu, 2012)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "M3AS 18(Suppl.), 1193-1215 (2008). Foundational continuum/hydrodynamic limit of self-driven particles with orientation interaction.",
+      "source": "arXiv:0710.0293v1 (Degond & Motsch, 2008)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Quantitative relative entropy propagation of chaos for moderately interacting particles on R^d approximating viscous porous medium equation (not kinetic/spherical Vicsek).",
+      "source": "arXiv:2311.01980v2 (Chen, Holzinger & Huo, 2024/2025)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "Quantitative relative entropy and modulated energy estimates on whole space for convolution interaction forces under Oelschlager moderate scaling (first-order Euclidean SDEs).",
+      "source": "arXiv:2401.08938v1 (Nikolaev & Promel, 2024)",
+      "status": "manual_reading_only"
+    },
+    {
+      "note": "#9314 proved N R^{2d} -> inf on the flat torus for smooth compactly supported kernels via stopped path entropy; #10895 addresses N R^d -> inf on T^d and R^d (d>=2) for smooth approximate-identity kernels with ||K_R||_inf <= C R^{-d}. Neither addresses non-smooth kernels, sharp alpha_d L^infty bounds, AMISE/Epanechnikov optimality, finite-R Fokker-Planck dispersion/Bessel shells, vMF bifurcation, or finite-N susceptibility.",
+      "source": "OpenRSI Physics Commons Issues #9314 (closed, AI-checked) & #10895 (open)",
+      "status": "manual_reading_only"
+    }
+  ],
+  "problem": "PC-2092",
+  "schema": "pc-audit/1",
+  "summary": {
+    "checked_by_calculation_count": 8,
+    "flagged_count": 8,
+    "manual_reading_only_count": 11
+  }
+}

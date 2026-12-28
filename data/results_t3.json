@@ -1,0 +1,181 @@
+{
+  "bessel_shells_and_minima": {
+    "d=2": {
+      "epanechnikov": {
+        "first_min_Khat": "-0.058619351253976359053",
+        "first_min_xi": "6.3801618959239835062",
+        "first_zero_xi": "5.1356223018406825563",
+        "second_zero_xi": "8.4172441403998648578",
+        "taylor_mu2_check": "0.1666666666666667"
+      },
+      "overshoot_reduction_ratio_ball_over_epan": "2.256583953360061",
+      "uniform_ball": {
+        "first_min_Khat": "-0.13227948739610003174",
+        "first_min_xi": "5.1356223018406825563",
+        "first_zero_xi": "3.8317059702075123156",
+        "second_zero_xi": "7.0155866698156187535",
+        "taylor_mu2_check": "0.25"
+      }
+    },
+    "d=3": {
+      "epanechnikov": {
+        "first_min_Khat": "-0.041104902481202083421",
+        "first_min_xi": "6.987932000500519959",
+        "first_zero_xi": "5.7634591968945497914",
+        "second_zero_xi": "9.0950113304763551563",
+        "taylor_mu2_check": "0.1428571428571429"
+      },
+      "overshoot_reduction_ratio_ball_over_epan": "2.096365371534811",
+      "uniform_ball": {
+        "first_min_Khat": "-0.08617089416190739793",
+        "first_min_xi": "5.7634591968945497914",
+        "first_zero_xi": "4.4934094579090641753",
+        "second_zero_xi": "7.7252518369377071642",
+        "taylor_mu2_check": "0.2"
+      }
+    }
+  },
+  "exact_sympy_expansions": {
+    "d2_longitudinal": {
+      "c2_diffusion": "1/(rho - 2)",
+      "c4_local": "(rho + 14)/(8*(rho - 2)**3)",
+      "c4_nonlocal_R2_shift": "R**2*mu2*rho/(2*(rho - 2)**2)",
+      "critical_rho2_damping_k2": "-R**2*mu2/4 - 1/32",
+      "critical_rho2_wave_speed": "1/sqrt(2)",
+      "m3_vs_m4_exact_match": true
+    },
+    "d2_transverse_shear": {
+      "s0_gap": "rho/2 - 1",
+      "s2_local": "-1/(2*(rho + 6))",
+      "s2_nonlocal_R2_shift": "-R**2*mu2*rho/4"
+    },
+    "d3_longitudinal": {
+      "c2_diffusion": "1/(2*(rho - 3))",
+      "c4_local": "(4*rho + 33)/(120*(rho - 3)**3)",
+      "c4_nonlocal_R2_shift": "R**2*mu2*rho/(4*(rho - 3)**2)",
+      "critical_rho3_damping_k2": "-R**2*mu2/2 - 1/45",
+      "critical_rho3_wave_speed": "1/sqrt(3)"
+    }
+  },
+  "precision_dps": 84,
+  "problem": "PC-2092",
+  "spectral_table_d2": {
+    "anti_aligning_shell_test_d2_rho2p5": {
+      "Khat_ball_min": "-0.1322794873961",
+      "ball_damps_faster_than_free_BM": true,
+      "k_at_ball_min": "5.135622301840683",
+      "long_lam_ball_re": "-1.168143556305631",
+      "long_lam_free_rho0_re": "-1.068872682020469",
+      "long_lam_gauss_re": "-1.068871281904463",
+      "shear_lam_ball_re": "-3.221057571580125",
+      "shear_lam_free_rho0_re": "-3.141284104180902",
+      "shear_lam_gauss_re": "-3.14128297328111"
+    },
+    "subcritical_rho1p5_k1p0": {
+      "R=0.25": {
+        "epanechnikov": {
+          "Khat_Rk": "0.9948018286032226",
+          "lam0_im": "0.694798716912235462",
+          "lam0_re": "-0.159545073413762189",
+          "shift_vs_local": "-0.001982863127601085"
+        },
+        "gaussian": {
+          "Khat_Rk": "0.9692332344763441",
+          "lam0_im": "0.692517163224010533",
+          "lam0_re": "-0.169299342232975467",
+          "shift_vs_local": "-0.01173713194681436"
+        },
+        "uniform_ball": {
+          "Khat_Rk": "0.9922078185818154",
+          "lam0_im": "-0.694573835357465165",
+          "lam0_re": "-0.160534595105427567",
+          "shift_vs_local": "-0.002972384819266463"
+        }
+      },
+      "R=0.5": {
+        "epanechnikov": {
+          "Khat_Rk": "0.9793287506778445",
+          "lam0_im": "0.693435313118506734",
+          "lam0_re": "-0.165447757162736082",
+          "shift_vs_local": "-0.007885546876574978"
+        },
+        "gaussian": {
+          "Khat_Rk": "0.8824969025845954",
+          "lam0_im": "-0.683683426733174225",
+          "lam0_re": "-0.202401774537289645",
+          "shift_vs_local": "-0.04483956425112854"
+        },
+        "uniform_ball": {
+          "Khat_Rk": "0.9690738306994955",
+          "lam0_im": "-0.692502484362420316",
+          "lam0_re": "-0.16936015922794753",
+          "shift_vs_local": "-0.01179794894178643"
+        }
+      },
+      "R=1.0": {
+        "epanechnikov": {
+          "Khat_Rk": "0.9192278794552038",
+          "lam0_im": "0.687632949432153951",
+          "lam0_re": "-0.18838110868497441",
+          "shift_vs_local": "-0.03081889839881331"
+        },
+        "gaussian": {
+          "Khat_Rk": "0.6065306597126334",
+          "lam0_im": "-0.64351601736316003",
+          "lam0_re": "-0.307868191894834047",
+          "shift_vs_local": "-0.1503059816086729"
+        },
+        "uniform_ball": {
+          "Khat_Rk": "0.880101171489867",
+          "lam0_im": "0.683415024989835436",
+          "lam0_re": "-0.203316384311360804",
+          "shift_vs_local": "-0.0457541740251997"
+        }
+      },
+      "local_R0": {
+        "M16_vs_M20_diff": "2.4821018e-66",
+        "lam0_im": "-0.695244900179145985",
+        "lam0_re": "-0.157562210286161104"
+      }
+    },
+    "supercritical_rho3p0_long_k0p5_re": "0.2430924254169359",
+    "supercritical_rho3p0_shear_cutoffs": {
+      "R=0.5_epanechnikov": {
+        "Khat_Rkc": "0.8893201328686996",
+        "k_c": "2.35533249140759579",
+        "tail_M30_vs_M40": "0.0"
+      },
+      "R=0.5_gaussian": {
+        "Khat_Rkc": "0.7577400573020087",
+        "k_c": "1.4897379218473285",
+        "tail_M30_vs_M40": "0.0"
+      },
+      "R=0.5_uniform_ball": {
+        "Khat_Rkc": "0.8585539125658222",
+        "k_c": "2.18086211960875953",
+        "tail_M30_vs_M40": "0.0"
+      },
+      "R=1.0_epanechnikov": {
+        "Khat_Rkc": "0.7829599213490491",
+        "k_c": "1.68698777682078837",
+        "tail_M30_vs_M40": "0.0"
+      },
+      "R=1.0_gaussian": {
+        "Khat_Rkc": "0.6966402177990803",
+        "k_c": "0.850277823177550954",
+        "tail_M30_vs_M40": "0.0"
+      },
+      "R=1.0_uniform_ball": {
+        "Khat_Rkc": "0.7547518432308368",
+        "k_c": "1.46472666096025742",
+        "tail_M30_vs_M40": "0.0"
+      },
+      "local_R0": {
+        "Khat_Rkc": "1.0",
+        "k_c": "2.90919514070472859",
+        "tail_M30_vs_M40": "0.0"
+      }
+    }
+  },
+  "theorem": "Theorem 3 \u2014 Finite-R nonlocal kinetic Vicsek Fokker-Planck dispersion, Burnett shift, and Bessel shells"
+}

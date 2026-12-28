@@ -1,0 +1,163 @@
+{
+  "finite_N_spatial_mode_lyapunov_d2": {
+    "spatial_mode_table_d2": {
+      "k0_rho1p5_exact": {
+        "Khat": 1.0,
+        "N_E_J_k_sq": 4.0,
+        "N_E_Jpar_k_sq": 2.0,
+        "N_E_Jperp_k_sq": 2.0,
+        "N_E_rho_k_sq": 0.0
+      },
+      "k1_rho0_free": {
+        "Khat": 1.0,
+        "N_E_J_k_sq": 1.0,
+        "N_E_Jpar_k_sq": 0.5,
+        "N_E_Jperp_k_sq": 0.5,
+        "N_E_rho_k_sq": 1.0
+      },
+      "k1_rho1p5_R0p5_epanechnikov": {
+        "Khat": 0.979328750678,
+        "N_E_J_k_sq": 3.280157519776,
+        "N_E_Jpar_k_sq": 1.642875557018,
+        "N_E_Jperp_k_sq": 1.637281962758,
+        "N_E_rho_k_sq": 3.254157423128
+      },
+      "k1_rho1p5_R0p5_gaussian": {
+        "Khat": 0.882496902585,
+        "N_E_J_k_sq": 2.680580677914,
+        "N_E_Jpar_k_sq": 1.341922497847,
+        "N_E_Jperp_k_sq": 1.338658180067,
+        "N_E_rho_k_sq": 2.660940818538
+      },
+      "k1_rho1p5_R0p5_uniform_ball": {
+        "Khat": 0.969073830699,
+        "N_E_J_k_sq": 3.204321569282,
+        "N_E_Jpar_k_sq": 1.604793163525,
+        "N_E_Jperp_k_sq": 1.599528405757,
+        "N_E_rho_k_sq": 3.179097541072
+      },
+      "k1_rho1p5_local_R0": {
+        "Khat": 1.0,
+        "N_E_J_k_sq": 3.444423528012,
+        "N_E_Jpar_k_sq": 1.725381718844,
+        "N_E_Jperp_k_sq": 1.719041809168,
+        "N_E_rho_k_sq": 3.416771736766
+      }
+    },
+    "sympy_3mode_N_c00": "(g*k**2 + 16*g + 6*k**2 + 64)/(16*g**2 + 3*g*k**2 + 64*g + 4*k**2)",
+    "sympy_3mode_N_c11": "(16*g + 7*k**2 + 64)/(16*g**2 + 3*g*k**2 + 64*g + 4*k**2)"
+  },
+  "precision_dps": 84,
+  "problem": "PC-2092",
+  "theorem": "Theorem 4 \u2014 d-dimensional vMF bifurcation and finite-N polar / spatial mode-k fluctuation variance",
+  "vmf_bifurcation_sympy": {
+    "A_d_taylor_coeffs": {
+      "c1": "1/d",
+      "c3": "-1/(d**2*(d + 2))",
+      "c5": "2/(d**3*(d + 2)*(d + 4))",
+      "c7": "-(5*d + 12)/(d**4*(d + 2)**2*(d + 4)*(d + 6))"
+    },
+    "d3_matches_langevin_to_k7": true,
+    "finite_N_polar_variance_formula": "N * E[|V_bar|^2] = d / (d - rho) (for rho < d)",
+    "landau_F_coeffs": {
+      "kappa2": "-eps/(2*d*(d + eps))",
+      "kappa4": "1/(4*d**2*(d + 2))"
+    },
+    "rho_minus_d_coeffs": {
+      "k2": "1/(d + 2)",
+      "k4": "-1/((d + 2)**2*(d + 4))"
+    }
+  },
+  "vmf_roots_certified": {
+    "d=2": {
+      "rho_over_d=1.05": {
+        "flux_norm_J": "0.63774762199184008165",
+        "kappa": "0.63774762199184008165",
+        "leading_landau_r": "0.3011693009684171",
+        "order_param_r": "0.30368934380563813412",
+        "rho": "2.1"
+      },
+      "rho_over_d=1.25": {
+        "flux_norm_J": "1.4742699694568590496",
+        "kappa": "1.4742699694568590496",
+        "leading_landau_r": "0.565685424949238",
+        "order_param_r": "0.58970798778274361984",
+        "rho": "2.5"
+      },
+      "rho_over_d=1.5": {
+        "flux_norm_J": "2.1724761528790585822",
+        "kappa": "2.1724761528790585822",
+        "leading_landau_r": "0.6666666666666667",
+        "order_param_r": "0.72415871762635286072",
+        "rho": "3.0"
+      },
+      "rho_over_d=2.0": {
+        "flux_norm_J": "3.325848099017027883",
+        "kappa": "3.325848099017027883",
+        "leading_landau_r": "0.7071067811865475",
+        "order_param_r": "0.83146202475425697076",
+        "rho": "4.0"
+      }
+    },
+    "d=3": {
+      "rho_over_d=1.05": {
+        "flux_norm_J": "0.87534179928901650025",
+        "kappa": "0.87534179928901650025",
+        "leading_landau_r": "0.2749286996141075",
+        "order_param_r": "0.27788628548857666675",
+        "rho": "3.15"
+      },
+      "rho_over_d=1.25": {
+        "flux_norm_J": "2.0420779775284540629",
+        "kappa": "2.0420779775284540629",
+        "leading_landau_r": "0.5163977794943223",
+        "order_param_r": "0.54455412734092108345",
+        "rho": "3.75"
+      },
+      "rho_over_d=1.5": {
+        "flux_norm_J": "3.04068105044806521",
+        "kappa": "3.04068105044806521",
+        "leading_landau_r": "0.6085806194501846",
+        "order_param_r": "0.67570690009957004666",
+        "rho": "4.5"
+      },
+      "rho_over_d=2.0": {
+        "flux_norm_J": "4.7333193997751798168",
+        "kappa": "4.7333193997751798168",
+        "leading_landau_r": "0.6454972243679028",
+        "order_param_r": "0.78888656662919663614",
+        "rho": "6.0"
+      }
+    },
+    "d=4": {
+      "rho_over_d=1.05": {
+        "flux_norm_J": "1.1091871722410907835",
+        "kappa": "1.1091871722410907835",
+        "leading_landau_r": "0.2608202654786505",
+        "order_param_r": "0.26409218386692637703",
+        "rho": "4.2"
+      },
+      "rho_over_d=1.25": {
+        "flux_norm_J": "2.6047997932445582795",
+        "kappa": "2.6047997932445582795",
+        "leading_landau_r": "0.4898979485566356",
+        "order_param_r": "0.52095995864891165591",
+        "rho": "5.0"
+      },
+      "rho_over_d=1.5": {
+        "flux_norm_J": "3.9061869646634047571",
+        "kappa": "3.9061869646634047571",
+        "leading_landau_r": "0.5773502691896258",
+        "order_param_r": "0.65103116077723412619",
+        "rho": "6.0"
+      },
+      "rho_over_d=2.0": {
+        "flux_norm_J": "6.1431568275756270753",
+        "kappa": "6.1431568275756270753",
+        "leading_landau_r": "0.6123724356957945",
+        "order_param_r": "0.76789460344695338441",
+        "rho": "8.0"
+      }
+    }
+  }
+}

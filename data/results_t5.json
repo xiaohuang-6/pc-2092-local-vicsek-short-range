@@ -1,0 +1,48 @@
+{
+  "precision_dps": 84,
+  "problem": "PC-2092",
+  "s1_angle_and_bias": {
+    "bias_table_d2_sigma1": {
+      "dt=0.001": {
+        "leading_sigma_eff_rel_error": "0.00400000000000",
+        "radial_inflation_factor": "1.0009995004994"
+      },
+      "dt=0.005": {
+        "leading_sigma_eff_rel_error": "0.0200000000000",
+        "radial_inflation_factor": "1.0049875621121"
+      },
+      "dt=0.01": {
+        "leading_sigma_eff_rel_error": "0.0400000000000",
+        "radial_inflation_factor": "1.0099504938362"
+      }
+    },
+    "s1_angle_em_exact_diffusivity": "sigma (zero curvature bias for all dt > 0)",
+    "s1_drift_equals_sin_diff": true,
+    "s1_self_interaction_zero": true,
+    "s1_tangent_em_effective_diffusivity": "sigma * (1 - 4*sigma*dt + O(dt^2))"
+  },
+  "stratonovich_to_ito": {
+    "d=2": {
+      "alignment_orthogonal_to_V": true,
+      "generator_equals_sigma_Laplace_Beltrami": true,
+      "ito_norm_drift_zero": true,
+      "self_interaction_vanishes": true,
+      "wong_zakai_drift_coeff": "-1*sigma"
+    },
+    "d=3": {
+      "alignment_orthogonal_to_V": true,
+      "generator_equals_sigma_Laplace_Beltrami": true,
+      "ito_norm_drift_zero": true,
+      "self_interaction_vanishes": true,
+      "wong_zakai_drift_coeff": "-2*sigma"
+    },
+    "d=4": {
+      "alignment_orthogonal_to_V": true,
+      "generator_equals_sigma_Laplace_Beltrami": true,
+      "ito_norm_drift_zero": true,
+      "self_interaction_vanishes": true,
+      "wong_zakai_drift_coeff": "-3*sigma"
+    }
+  },
+  "theorem": "Theorem 5 \u2014 Stratonovich-Ito Wong-Zakai equivalence, norm preservation, and S^1 discretization bias"
+}

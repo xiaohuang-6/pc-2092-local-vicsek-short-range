@@ -1,0 +1,438 @@
+{
+  "amise_and_poisson": {
+    "AMISE_star_general": "A/(N*(A*d/(4*B*N*p))**(d/(d + 4*p))) + B*(A*d/(4*B*N*p))**(4*p/(d + 4*p))",
+    "R_star_general": "(A*d/(4*B*N*p))**(1/(d + 4*p))",
+    "epanechnikov_variational_proof_verified": true,
+    "mN_star_exponent_p1": "4/(d + 4)",
+    "poisson_pgf_limit_verified": true,
+    "radial_kernel_exact_sympy": {
+      "d=2_epanechnikov": {
+        "L2_sq": "4/(3*pi)",
+        "mu2": "1/6",
+        "norm_C": "2/pi"
+      },
+      "d=2_quartic": {
+        "L2_sq": "9/(5*pi)",
+        "mu2": "1/8",
+        "norm_C": "3/pi"
+      },
+      "d=2_triweight": {
+        "L2_sq": "16/(7*pi)",
+        "mu2": "1/10",
+        "norm_C": "4/pi"
+      },
+      "d=2_uniform_ball": {
+        "L2_sq": "1/pi",
+        "mu2": "1/4",
+        "norm_C": "1/pi"
+      },
+      "d=3_epanechnikov": {
+        "L2_sq": "15/(14*pi)",
+        "mu2": "1/7",
+        "norm_C": "15/(8*pi)"
+      },
+      "d=3_quartic": {
+        "L2_sq": "35/(22*pi)",
+        "mu2": "1/9",
+        "norm_C": "105/(32*pi)"
+      },
+      "d=3_triweight": {
+        "L2_sq": "315/(143*pi)",
+        "mu2": "1/11",
+        "norm_C": "315/(64*pi)"
+      },
+      "d=3_uniform_ball": {
+        "L2_sq": "3/(4*pi)",
+        "mu2": "1/5",
+        "norm_C": "3/(4*pi)"
+      },
+      "d=4_epanechnikov": {
+        "L2_sq": "3/pi**2",
+        "mu2": "1/8",
+        "norm_C": "6/pi**2"
+      },
+      "d=4_quartic": {
+        "L2_sq": "24/(5*pi**2)",
+        "mu2": "1/10",
+        "norm_C": "12/pi**2"
+      },
+      "d=4_triweight": {
+        "L2_sq": "50/(7*pi**2)",
+        "mu2": "1/12",
+        "norm_C": "20/pi**2"
+      },
+      "d=4_uniform_ball": {
+        "L2_sq": "2/pi**2",
+        "mu2": "1/6",
+        "norm_C": "2/pi**2"
+      }
+    },
+    "var_to_bias_ratio_at_opt": "4*p / d"
+  },
+  "kernel_efficiency_arb": {
+    "d=2": {
+      "epanechnikov": {
+        "AMISE_ratio_exact_power_dplus4": "1",
+        "L2_sq": "0.424413181578387562",
+        "N_overhead_factor": {
+          "hi": "1.000000000000000",
+          "lo": "1.000000000000000",
+          "mid": "1.000000000000000",
+          "rad": "3.05375e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.00000000000000000",
+          "lo": "1.00000000000000000",
+          "mid": "1.00000000000000000",
+          "rad": "2.03583e-84"
+        },
+        "mu2": "0.166666666666666667"
+      },
+      "gaussian": {
+        "AMISE_ratio_exact_power_dplus4": "6561/4096",
+        "L2_sq": "0.0795774715459476679",
+        "N_overhead_factor": {
+          "hi": "1.125000000000000",
+          "lo": "1.125000000000000",
+          "mid": "1.125000000000000",
+          "rad": "2.43213e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.08168717773055629",
+          "lo": "1.08168717773055629",
+          "mid": "1.08168717773055629",
+          "rad": "1.68555e-84"
+        },
+        "mu2": "1"
+      },
+      "quartic_biweight": {
+        "AMISE_ratio_exact_power_dplus4": "43046721/40960000",
+        "L2_sq": "0.572957795130823209",
+        "N_overhead_factor": {
+          "hi": "1.012500000000000",
+          "lo": "1.012500000000000",
+          "mid": "1.012500000000000",
+          "rad": "3.23985e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.00831606797536206",
+          "lo": "1.00831606797536206",
+          "mid": "1.00831606797536206",
+          "rad": "2.24145e-84"
+        },
+        "mu2": "0.125000000000000000"
+      },
+      "triweight": {
+        "AMISE_ratio_exact_power_dplus4": "1679616/1500625",
+        "L2_sq": "0.727565454134378678",
+        "N_overhead_factor": {
+          "hi": "1.028571428571429",
+          "lo": "1.028571428571429",
+          "mid": "1.028571428571429",
+          "rad": "4.07957e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.01895804904510797",
+          "lo": "1.01895804904510797",
+          "mid": "1.01895804904510797",
+          "rad": "2.78982e-84"
+        },
+        "mu2": "0.100000000000000000"
+      },
+      "uniform_ball": {
+        "AMISE_ratio_exact_power_dplus4": "6561/4096",
+        "L2_sq": "0.318309886183790672",
+        "N_overhead_factor": {
+          "hi": "1.125000000000000",
+          "lo": "1.125000000000000",
+          "mid": "1.125000000000000",
+          "rad": "3.24991e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.08168717773055629",
+          "lo": "1.08168717773055629",
+          "mid": "1.08168717773055629",
+          "rad": "2.20975e-84"
+        },
+        "mu2": "0.250000000000000000"
+      }
+    },
+    "d=3": {
+      "epanechnikov": {
+        "AMISE_ratio_exact_power_dplus4": "1",
+        "L2_sq": "0.341046306625490005",
+        "N_overhead_factor": {
+          "hi": "1.000000000000000",
+          "lo": "1.000000000000000",
+          "mid": "1.000000000000000",
+          "rad": "1.09067e-83"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.00000000000000000",
+          "lo": "1.00000000000000000",
+          "mid": "1.00000000000000000",
+          "rad": "6.23240e-84"
+        },
+        "mu2": "0.142857142857142857"
+      },
+      "gaussian": {
+        "AMISE_ratio_exact_power_dplus4": "282475249/(12960000*pi**2)",
+        "L2_sq": "0.0224483902656458202",
+        "N_overhead_factor": {
+          "hi": "1.219042686461044",
+          "lo": "1.219042686461044",
+          "mid": "1.219042686461044",
+          "rad": "7.59352e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.11983403994778562",
+          "lo": "1.11983403994778562",
+          "mid": "1.11983403994778562",
+          "rad": "4.15533e-84"
+        },
+        "mu2": "1"
+      },
+      "quartic_biweight": {
+        "AMISE_ratio_exact_power_dplus4": "678223072849/630247042161",
+        "L2_sq": "0.506402091656030614",
+        "N_overhead_factor": {
+          "hi": "1.018510325134854",
+          "lo": "1.018510325134854",
+          "mid": "1.018510325134854",
+          "rad": "1.19275e-83"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.01053573939841730",
+          "lo": "1.01053573939841730",
+          "mid": "1.01053573939841730",
+          "rad": "6.87866e-84"
+        },
+        "mu2": "0.111111111111111111"
+      },
+      "triweight": {
+        "AMISE_ratio_exact_power_dplus4": "878977102412304/740798784029161",
+        "L2_sq": "0.701172126908350081",
+        "N_overhead_factor": {
+          "hi": "1.043684719947581",
+          "lo": "1.043684719947581",
+          "mid": "1.043684719947581",
+          "rad": "1.23783e-83"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.02473375682242690",
+          "lo": "1.02473375682242690",
+          "mid": "1.02473375682242690",
+          "rad": "7.06808e-84"
+        },
+        "mu2": "0.0909090909090909091"
+      },
+      "uniform_ball": {
+        "AMISE_ratio_exact_power_dplus4": "282475249/156250000",
+        "L2_sq": "0.238732414637843004",
+        "N_overhead_factor": {
+          "hi": "1.159551637487525",
+          "lo": "1.159551637487525",
+          "mid": "1.159551637487525",
+          "rad": "1.27355e-83"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.08827135071374246",
+          "lo": "1.08827135071374246",
+          "mid": "1.08827135071374246",
+          "rad": "6.98813e-84"
+        },
+        "mu2": "0.200000000000000000"
+      }
+    },
+    "d=4": {
+      "epanechnikov": {
+        "AMISE_ratio_exact_power_dplus4": "1",
+        "L2_sq": "0.303963550927013314",
+        "N_overhead_factor": {
+          "hi": "1.000000000000000",
+          "lo": "1.000000000000000",
+          "mid": "1.000000000000000",
+          "rad": "4.17198e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.00000000000000000",
+          "lo": "1.00000000000000000",
+          "mid": "1.00000000000000000",
+          "rad": "2.08599e-84"
+        },
+        "mu2": "0.125000000000000000"
+      },
+      "gaussian": {
+        "AMISE_ratio_exact_power_dplus4": "256/81",
+        "L2_sq": "0.00633257397764611072",
+        "N_overhead_factor": {
+          "hi": "1.333333333333333",
+          "lo": "1.333333333333333",
+          "mid": "1.333333333333333",
+          "rad": "4.22123e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.15470053837925153",
+          "lo": "1.15470053837925153",
+          "mid": "1.15470053837925153",
+          "rad": "1.97435e-84"
+        },
+        "mu2": "1"
+      },
+      "quartic_biweight": {
+        "AMISE_ratio_exact_power_dplus4": "268435456/244140625",
+        "L2_sq": "0.486341681483221303",
+        "N_overhead_factor": {
+          "hi": "1.024000000000000",
+          "lo": "1.024000000000000",
+          "mid": "1.024000000000000",
+          "rad": "5.30694e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.01192885125388139",
+          "lo": "1.01192885125388139",
+          "mid": "1.01192885125388139",
+          "rad": "2.75291e-84"
+        },
+        "mu2": "0.100000000000000000"
+      },
+      "triweight": {
+        "AMISE_ratio_exact_power_dplus4": "1600000000/1275989841",
+        "L2_sq": "0.723722740302412653",
+        "N_overhead_factor": {
+          "hi": "1.058201058201058",
+          "lo": "1.058201058201058",
+          "mid": "1.058201058201058",
+          "rad": "5.72318e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.02868899974727940",
+          "lo": "1.02868899974727940",
+          "mid": "1.02868899974727940",
+          "rad": "2.91458e-84"
+        },
+        "mu2": "0.0833333333333333333"
+      },
+      "uniform_ball": {
+        "AMISE_ratio_exact_power_dplus4": "1048576/531441",
+        "L2_sq": "0.202642367284675543",
+        "N_overhead_factor": {
+          "hi": "1.185185185185185",
+          "lo": "1.185185185185185",
+          "mid": "1.185185185185185",
+          "rad": "5.66811e-84"
+        },
+        "eta_AMISE_ratio": {
+          "hi": "1.08866210790363471",
+          "lo": "1.08866210790363471",
+          "mid": "1.08866210790363471",
+          "rad": "2.74296e-84"
+        },
+        "mu2": "0.166666666666666667"
+      }
+    }
+  },
+  "precision_dps": 84,
+  "problem": "PC-2092",
+  "scaling_regime_comparison": {
+    "algebraic_inequalities_proved": {
+      "beta_chh_lt_beta_star_all_d_ge_1": true,
+      "beta_star_gt_half_iff_d_ge_5": true,
+      "beta_star_lt_beta_oel_all_d_ge_1": true
+    },
+    "d2_numerical_comparison": {
+      "N=1e12": {
+        "R_AMISE_d2": "0.01000000000",
+        "R_BCC_log_d2": "0.3307762772",
+        "R_Diez_loglog_d2": "0.5489090088",
+        "mN_AMISE_d2": "100000000.0"
+      },
+      "N=1e24": {
+        "R_AMISE_d2": "0.0001000000000",
+        "R_BCC_log_d2": "0.2625373052",
+        "R_Diez_loglog_d2": "0.4992463153",
+        "mN_AMISE_d2": "1.000000000e+16"
+      },
+      "N=1e6": {
+        "R_AMISE_d2": "0.1000000000",
+        "R_BCC_log_d2": "0.4167519945",
+        "R_Diez_loglog_d2": "0.6171203199",
+        "mN_AMISE_d2": "10000.00000"
+      },
+      "N=1e80": {
+        "R_AMISE_d2": "4.641588834e-14",
+        "R_BCC_log_d2": "0.1757511228",
+        "R_Diez_loglog_d2": "0.4378534229",
+        "mN_AMISE_d2": "2.154434690e+53"
+      }
+    },
+    "dimension_table": {
+      "d=2": {
+        "AMISE_rate_exponent_neg": "-4/6",
+        "R_star_exponent_neg": "-1/6",
+        "beta_9314_NR2d": "1/2",
+        "beta_AMISE_star": "1/3",
+        "beta_chh_2311_01980": "1/4",
+        "beta_oelschlager_1985": "1/2",
+        "chh_2311_01980_contains_AMISE": false,
+        "issue_9314_boundary": false,
+        "issue_9314_contains_AMISE": true,
+        "mN_star_exponent": "2/3",
+        "oelschlager_contains_AMISE": true
+      },
+      "d=3": {
+        "AMISE_rate_exponent_neg": "-4/7",
+        "R_star_exponent_neg": "-1/7",
+        "beta_9314_NR2d": "1/2",
+        "beta_AMISE_star": "3/7",
+        "beta_chh_2311_01980": "3/10",
+        "beta_oelschlager_1985": "3/5",
+        "chh_2311_01980_contains_AMISE": false,
+        "issue_9314_boundary": false,
+        "issue_9314_contains_AMISE": true,
+        "mN_star_exponent": "4/7",
+        "oelschlager_contains_AMISE": true
+      },
+      "d=4": {
+        "AMISE_rate_exponent_neg": "-4/8",
+        "R_star_exponent_neg": "-1/8",
+        "beta_9314_NR2d": "1/2",
+        "beta_AMISE_star": "1/2",
+        "beta_chh_2311_01980": "1/3",
+        "beta_oelschlager_1985": "2/3",
+        "chh_2311_01980_contains_AMISE": false,
+        "issue_9314_boundary": true,
+        "issue_9314_contains_AMISE": false,
+        "mN_star_exponent": "1/2",
+        "oelschlager_contains_AMISE": true
+      },
+      "d=5": {
+        "AMISE_rate_exponent_neg": "-4/9",
+        "R_star_exponent_neg": "-1/9",
+        "beta_9314_NR2d": "1/2",
+        "beta_AMISE_star": "5/9",
+        "beta_chh_2311_01980": "5/14",
+        "beta_oelschlager_1985": "5/7",
+        "chh_2311_01980_contains_AMISE": false,
+        "issue_9314_boundary": false,
+        "issue_9314_contains_AMISE": false,
+        "mN_star_exponent": "4/9",
+        "oelschlager_contains_AMISE": true
+      },
+      "d=6": {
+        "AMISE_rate_exponent_neg": "-4/10",
+        "R_star_exponent_neg": "-1/10",
+        "beta_9314_NR2d": "1/2",
+        "beta_AMISE_star": "3/5",
+        "beta_chh_2311_01980": "3/8",
+        "beta_oelschlager_1985": "3/4",
+        "chh_2311_01980_contains_AMISE": false,
+        "issue_9314_boundary": false,
+        "issue_9314_contains_AMISE": false,
+        "mN_star_exponent": "2/5",
+        "oelschlager_contains_AMISE": true
+      }
+    }
+  },
+  "theorem": "Theorem 2 \u2014 Subcritical breakdown, AMISE optimal R*(N), Epanechnikov optimality, scaling map"
+}

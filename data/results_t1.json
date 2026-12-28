@@ -1,0 +1,372 @@
+{
+  "lie_algebra_sec3": {
+    "d=2": {
+      "casimir_commutes_ok": true,
+      "condensed_eq_3_1_matches_mod_sphere": true,
+      "hypoelliptic_double_comm_coeff": -1,
+      "lap_v_first_harmonic_coeff": -1,
+      "lemma_3_3_iii_ok": true,
+      "lemma_3_3_iv_ok": true,
+      "tangency_ok": true
+    },
+    "d=3": {
+      "casimir_commutes_ok": true,
+      "condensed_eq_3_1_matches_mod_sphere": true,
+      "hypoelliptic_double_comm_coeff": -2,
+      "lap_v_first_harmonic_coeff": -2,
+      "lemma_3_3_iii_ok": true,
+      "lemma_3_3_iv_ok": true,
+      "tangency_ok": true
+    },
+    "d=4": {
+      "casimir_commutes_ok": true,
+      "condensed_eq_3_1_matches_mod_sphere": true,
+      "hypoelliptic_double_comm_coeff": -3,
+      "lap_v_first_harmonic_coeff": -3,
+      "lemma_3_3_iii_ok": true,
+      "lemma_3_3_iv_ok": true,
+      "tangency_ok": true
+    }
+  },
+  "nondim_and_riccati": {
+    "blowup_time_formula": "1 / ((d - 1) * alpha_d * M0)",
+    "common_prefactor": "sigma**2/nu",
+    "cone_radius_correct": "t - s",
+    "effective_density_param": "nu*rho/sigma",
+    "riccati_fixed_point_verified": true,
+    "riccati_ode_verified": true
+  },
+  "nonlocal_to_local_stability": {
+    "benchmark_T0p25_R0p1": {
+      "d=2": {
+        "G_f": "1.586457544318919",
+        "J_sup_bound": "0.3458301772756758",
+        "Lambda_f": "1.355800418010818",
+        "M_T_bound": "1.086457544318919",
+        "gronwall_amp_T0p25": "0.4721146846812144",
+        "kernels": {
+          "epanechnikov_r1": {
+            "Linf_error_ub_at_T0p25_R0p1": "0.0007868578078020241",
+            "delta_R_ub_at_0p1": "0.001666666666666667",
+            "mu2": "0.1666666666666667",
+            "witness_leading_bias_at_k1_R0p1": "0.0008333333333333333"
+          },
+          "gaussian_sigma1": {
+            "Linf_error_ub_at_T0p25_R0p1": "0.004721146846812144",
+            "delta_R_ub_at_0p1": "0.01000000000000000",
+            "mu2": "1.000000000000000",
+            "witness_leading_bias_at_k1_R0p1": "0.005000000000000000"
+          },
+          "uniform_ball_r1": {
+            "Linf_error_ub_at_T0p25_R0p1": "0.001180286711703036",
+            "delta_R_ub_at_0p1": "0.002500000000000000",
+            "mu2": "0.2500000000000000",
+            "witness_leading_bias_at_k1_R0p1": "0.001250000000000000"
+          }
+        }
+      },
+      "d=3": {
+        "G_f": "2.785714285714286",
+        "J_sup_bound": "0.2857142857142857",
+        "Lambda_f": "1.964285714285714",
+        "M_T_bound": "1.142857142857143",
+        "gronwall_amp_T0p25": "0.8992209683722139",
+        "kernels": {
+          "epanechnikov_r1": {
+            "Linf_error_ub_at_T0p25_R0p1": "0.001926902075083316",
+            "delta_R_ub_at_0p1": "0.002142857142857143",
+            "mu2": "0.1428571428571429",
+            "witness_leading_bias_at_k1_R0p1": "0.0007142857142857143"
+          },
+          "gaussian_sigma1": {
+            "Linf_error_ub_at_T0p25_R0p1": "0.01348831452558321",
+            "delta_R_ub_at_0p1": "0.01500000000000000",
+            "mu2": "1.000000000000000",
+            "witness_leading_bias_at_k1_R0p1": "0.005000000000000000"
+          },
+          "uniform_ball_r1": {
+            "Linf_error_ub_at_T0p25_R0p1": "0.002697662905116642",
+            "delta_R_ub_at_0p1": "0.003000000000000000",
+            "mu2": "0.2000000000000000",
+            "witness_leading_bias_at_k1_R0p1": "0.001000000000000000"
+          }
+        }
+      }
+    },
+    "gronwall_ode_verified": true,
+    "omega_R2_witness_verified": true
+  },
+  "precision_dps": 84,
+  "problem": "PC-2092",
+  "spherical_constants": {
+    "asymptotic_checks": {
+      "d=10": {
+        "gap_below_sqrt_2pi": "0.0617881935952",
+        "ratio_nonneg": "2.444840081035759"
+      },
+      "d=100": {
+        "gap_below_sqrt_2pi": "0.00625863982725",
+        "ratio_nonneg": "2.500369634803749"
+      },
+      "d=1000": {
+        "gap_below_sqrt_2pi": "0.000626578638635",
+        "ratio_nonneg": "2.506001695992366"
+      }
+    },
+    "dimensions": {
+      "d=2": {
+        "T_paper_M0_1": {
+          "hi": "1.414213562373095",
+          "lo": "1.414213562373095",
+          "mid": "1.414213562373095",
+          "rad": "2.57378e-85"
+        },
+        "T_sharp_nonneg_M0_1": {
+          "hi": "3.141592653589793",
+          "lo": "3.141592653589793",
+          "mid": "3.141592653589793",
+          "rad": "2.73421e-84"
+        },
+        "T_sharp_signed_M0_1": {
+          "hi": "1.570796326794897",
+          "lo": "1.570796326794897",
+          "mid": "1.570796326794897",
+          "rad": "1.36710e-84"
+        },
+        "alpha_d_arb": {
+          "hi": "0.31830988618379067154",
+          "lo": "0.31830988618379067154",
+          "mid": "0.31830988618379067154",
+          "rad": "2.24874e-85"
+        },
+        "alpha_d_exact": "1/pi",
+        "alpha_d_signed_exact": "2/pi",
+        "paper_bound_inv_sqrt_d": {
+          "hi": "0.70710678118654752440",
+          "lo": "0.70710678118654752440",
+          "mid": "0.70710678118654752440",
+          "rad": "2.57380e-85"
+        },
+        "ratio_nonneg_arb": {
+          "hi": "2.2214414690791831235",
+          "lo": "2.2214414690791831235",
+          "mid": "2.2214414690791831235",
+          "rad": "2.89274e-84"
+        },
+        "ratio_nonneg_exact": "sqrt(2)*pi/2",
+        "ratio_signed_arb": {
+          "hi": "1.1107207345395915618",
+          "lo": "1.1107207345395915618",
+          "mid": "1.1107207345395915618",
+          "rad": "1.44637e-84"
+        },
+        "ratio_signed_exact": "sqrt(2)*pi/4"
+      },
+      "d=3": {
+        "T_paper_M0_1": {
+          "hi": "0.8660254037844386",
+          "lo": "0.8660254037844386",
+          "mid": "0.8660254037844386",
+          "rad": "1.28689e-85"
+        },
+        "T_sharp_nonneg_M0_1": {
+          "hi": "2.000000000000000",
+          "lo": "2.000000000000000",
+          "mid": "2.000000000000000",
+          "rad": "6.80939e-85"
+        },
+        "T_sharp_signed_M0_1": {
+          "hi": "1.000000000000000",
+          "lo": "1.000000000000000",
+          "mid": "1.000000000000000",
+          "rad": "3.40469e-85"
+        },
+        "alpha_d_arb": {
+          "hi": "0.25000000000000000000",
+          "lo": "0.25000000000000000000",
+          "mid": "0.25000000000000000000",
+          "rad": "8.51161e-86"
+        },
+        "alpha_d_exact": "1/4",
+        "alpha_d_signed_exact": "1/2",
+        "paper_bound_inv_sqrt_d": {
+          "hi": "0.57735026918962576451",
+          "lo": "0.57735026918962576451",
+          "mid": "0.57735026918962576451",
+          "rad": "2.14483e-85"
+        },
+        "ratio_nonneg_arb": {
+          "hi": "2.3094010767585030580",
+          "lo": "2.3094010767585030580",
+          "mid": "2.3094010767585030580",
+          "rad": "1.64423e-84"
+        },
+        "ratio_nonneg_exact": "4*sqrt(3)/3",
+        "ratio_signed_arb": {
+          "hi": "1.1547005383792515290",
+          "lo": "1.1547005383792515290",
+          "mid": "1.1547005383792515290",
+          "rad": "8.22113e-85"
+        },
+        "ratio_signed_exact": "2*sqrt(3)/3"
+      },
+      "d=4": {
+        "T_paper_M0_1": {
+          "hi": "0.6666666666666667",
+          "lo": "0.6666666666666667",
+          "mid": "0.6666666666666667",
+          "rad": "1.28689e-85"
+        },
+        "T_sharp_nonneg_M0_1": {
+          "hi": "1.570796326794897",
+          "lo": "1.570796326794897",
+          "mid": "1.570796326794897",
+          "rad": "1.76708e-84"
+        },
+        "T_sharp_signed_M0_1": {
+          "hi": "0.7853981633974483",
+          "lo": "0.7853981633974483",
+          "mid": "0.7853981633974483",
+          "rad": "8.83541e-85"
+        },
+        "alpha_d_arb": {
+          "hi": "0.21220659078919378103",
+          "lo": "0.21220659078919378103",
+          "mid": "0.21220659078919378103",
+          "rad": "1.61054e-85"
+        },
+        "alpha_d_exact": "2/(3*pi)",
+        "alpha_d_signed_exact": "4/(3*pi)",
+        "paper_bound_inv_sqrt_d": {
+          "hi": "0.50000000000000000000",
+          "lo": "0.50000000000000000000",
+          "mid": "0.50000000000000000000",
+          "rad": "0"
+        },
+        "ratio_nonneg_arb": {
+          "hi": "2.3561944901923449288",
+          "lo": "2.3561944901923449288",
+          "mid": "2.3561944901923449288",
+          "rad": "2.30301e-84"
+        },
+        "ratio_nonneg_exact": "3*pi/4",
+        "ratio_signed_arb": {
+          "hi": "1.1780972450961724644",
+          "lo": "1.1780972450961724644",
+          "mid": "1.1780972450961724644",
+          "rad": "1.15151e-84"
+        },
+        "ratio_signed_exact": "3*pi/8"
+      },
+      "d=5": {
+        "T_paper_M0_1": {
+          "hi": "0.5590169943749474",
+          "lo": "0.5590169943749474",
+          "mid": "0.5590169943749474",
+          "rad": "1.28689e-85"
+        },
+        "T_sharp_nonneg_M0_1": {
+          "hi": "1.333333333333333",
+          "lo": "1.333333333333333",
+          "mid": "1.333333333333333",
+          "rad": "1.00466e-84"
+        },
+        "T_sharp_signed_M0_1": {
+          "hi": "0.6666666666666667",
+          "lo": "0.6666666666666667",
+          "mid": "0.6666666666666667",
+          "rad": "5.02330e-85"
+        },
+        "alpha_d_arb": {
+          "hi": "0.18750000000000000000",
+          "lo": "0.18750000000000000000",
+          "mid": "0.18750000000000000000",
+          "rad": "1.05085e-85"
+        },
+        "alpha_d_exact": "3/16",
+        "alpha_d_signed_exact": "3/8",
+        "paper_bound_inv_sqrt_d": {
+          "hi": "0.44721359549995793928",
+          "lo": "0.44721359549995793928",
+          "mid": "0.44721359549995793928",
+          "rad": "1.67297e-85"
+        },
+        "ratio_nonneg_arb": {
+          "hi": "2.3851391759997756762",
+          "lo": "2.3851391759997756762",
+          "mid": "2.3851391759997756762",
+          "rad": "2.74380e-84"
+        },
+        "ratio_nonneg_exact": "16*sqrt(5)/15",
+        "ratio_signed_arb": {
+          "hi": "1.1925695879998878381",
+          "lo": "1.1925695879998878381",
+          "mid": "1.1925695879998878381",
+          "rad": "1.37190e-84"
+        },
+        "ratio_signed_exact": "8*sqrt(5)/15"
+      },
+      "d=6": {
+        "T_paper_M0_1": {
+          "hi": "0.4898979485566356",
+          "lo": "0.4898979485566356",
+          "mid": "0.4898979485566356",
+          "rad": "1.67296e-85"
+        },
+        "T_sharp_nonneg_M0_1": {
+          "hi": "1.178097245096172",
+          "lo": "1.178097245096172",
+          "mid": "1.178097245096172",
+          "rad": "1.27767e-84"
+        },
+        "T_sharp_signed_M0_1": {
+          "hi": "0.5890486225480862",
+          "lo": "0.5890486225480862",
+          "mid": "0.5890486225480862",
+          "rad": "6.38837e-85"
+        },
+        "alpha_d_arb": {
+          "hi": "0.16976527263135502482",
+          "lo": "0.16976527263135502482",
+          "mid": "0.16976527263135502482",
+          "rad": "1.21286e-85"
+        },
+        "alpha_d_exact": "8/(15*pi)",
+        "alpha_d_signed_exact": "16/(15*pi)",
+        "paper_bound_inv_sqrt_d": {
+          "hi": "0.40824829046386301637",
+          "lo": "0.40824829046386301637",
+          "mid": "0.40824829046386301637",
+          "rad": "1.50138e-85"
+        },
+        "ratio_nonneg_arb": {
+          "hi": "2.4047809315534951791",
+          "lo": "2.4047809315534951791",
+          "mid": "2.4047809315534951791",
+          "rad": "3.11724e-84"
+        },
+        "ratio_nonneg_exact": "5*sqrt(6)*pi/16",
+        "ratio_signed_arb": {
+          "hi": "1.2023904657767475896",
+          "lo": "1.2023904657767475896",
+          "mid": "1.2023904657767475896",
+          "rad": "1.55862e-84"
+        },
+        "ratio_signed_exact": "5*sqrt(6)*pi/32"
+      }
+    },
+    "limit_ratio_nonneg": {
+      "hi": "2.5066282746310005024",
+      "lo": "2.5066282746310005024",
+      "mid": "2.5066282746310005024",
+      "rad": "6.17436e-85"
+    },
+    "limit_ratio_signed": {
+      "hi": "1.2533141373155002512",
+      "lo": "1.2533141373155002512",
+      "mid": "1.2533141373155002512",
+      "rad": "3.08718e-85"
+    }
+  },
+  "theorem": "Theorem 1 \u2014 Sharp uniform-in-R L^infty Cauchy bound, Lie algebra, and non-smooth R->0 stability"
+}
