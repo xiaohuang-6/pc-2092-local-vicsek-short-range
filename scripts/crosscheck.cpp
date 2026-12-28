@@ -6,6 +6,7 @@
 //   (5) T1/T3: Nonlinear kinetic Vicsek PDE solver (local vs nonlocal R->0)
 //   (6) T2: Static i.i.d. sampling empirical-field MSE on [0,1)^2 (NOT a particle SDE)
 //   (7) T4/T5: Spatially homogeneous (k=0) interacting N-particle SDE on S^1 + algebraic self-interaction check
+//   (8) T6: Non-smooth 1D-torus x S^1 interacting N-particle SDE vs local kinetic Vicsek PDE (Epanechnikov & uniform disk)
 //
 // Compile: g++ -std=c++17 -O2 -Wall -Wextra -Werror crosscheck.cpp -o crosscheck_bin
 // No external libraries; deterministic fixed-seed std::mt19937_64.
@@ -582,5 +583,107 @@ int main() {
         std::cout << "SDE_polar_var_rho" << static_cast<int>(rhos[i] * 10) << "_emp=" << emp << "\n";
         std::cout << "SDE_polar_var_rho" << static_cast<int>(rhos[i] * 10) << "_lin_limit=" << lin_lim << "\n";
     }
+
+    // 7. T6: Spatially inhomogeneous interacting N-particle Vicsek SDE on T^1 x S^1 (periodic [0, 2*pi))
+    //    vs local kinetic Vicsek PDE run_pde(0, 0.0, T=0.25) for NON-SMOOTH compactly supported kernels:
+    //      kind=2: 1D Epanechnikov K_E(y) = (3/4)*(1 - y^2)_+  (Lipschitz, not C^1)
+    //      kind=3: 1D uniform box K_B(y) = (1/2)*1_{|y| <= 1}  (discontinuous!)
+    //    Initial datum f_0(x, th) = 1 + 0.25*cos(x) + 0.20*cos(x)*cos(th) (normalized on [0,2*pi)^2 -> mass 1),
+    //    R_N = 0.8 * N^{-1/5} (AMISE-optimal d=1 exponent, so N*R_N = 0.8*N^{4/5} -> inf!).
+    //    Compare first spatial-Fourier flux mode E[cos(X_i) cos(th_i)] and E[cos(X_i)] against local PDE!
+    auto eval_1d_nonsmooth = [](int kind, double R, double dx) {
+        double u = std::abs(dx) / R;
+        if (u >= 1.0) return 0.0;
+        if (kind == 2) return (0.75 / R) * (1.0 - u * u); // 1D Epanechnikov, int = 1
+        return 0.5 / R;                                   // 1D uniform box, int = 1
+    };
+    auto pde_local_t6 = run_pde(0, 0.0, 0.25, 100);
+    double pde_c10 = 0.0, pde_c11 = 0.0;
+    for (int ix = 0; ix < 32; ++ix) {
+        double x = 2.0 * kPi * ix / 32.0;
+        for (int j = 0; j < 16; ++j) {
+            double th = 2.0 * kPi * j / 16.0;
+            double fv = pde_local_t6.f[ix * 16 + j] / 512.0;
+            pde_c10 += fv * std::cos(x);
+            pde_c11 += fv * std::cos(x) * std::cos(th);
+        }
+    }
+    std::cout << "T6_PDE_local_cosX=" << pde_c10 << "\n";
+    std::cout << "T6_PDE_local_cosXcosTh=" << pde_c11 << "\n";
+    auto run_t6_particle_vs_pde = [&](int kind, int N, int trials, uint64_t seed) {
+        std::mt19937_64 rng(seed);
+        std::uniform_real_distribution<double> U(0.0, 1.0);
+        std::normal_distribution<double> Z(0.0, 1.0);
+        const double R = 0.8 * std::pow(static_cast<double>(N), -0.2);
+        const double T = 0.25;
+        const int steps = 25;
+        const double dt = T / steps;
+        const double sq2dt = std::sqrt(2.0 * dt);
+        double sum_c10 = 0.0, sum_c11 = 0.0;
+        std::vector<double> x(N), th(N), cth(N), sth(N), jx(N), jy(N);
+        for (int tr = 0; tr < trials; ++tr) {
+            // Rejection sample i.i.d. from f_0(x, th) = 1 + 0.25*cos(x) + 0.20*cos(x)*cos(th) (max = 1.45)
+            for (int i = 0; i < N; ++i) {
+                while (true) {
+                    double xi = 2.0 * kPi * U(rng);
+                    double ti = 2.0 * kPi * U(rng);
+                    if (1.45 * U(rng) <= 1.0 + 0.25 * std::cos(xi) + 0.20 * std::cos(xi) * std::cos(ti)) {
+                        x[i] = xi;
+                        th[i] = ti;
+                        break;
+                    }
+                }
+            }
+            for (int s = 0; s < steps; ++s) {
+                for (int i = 0; i < N; ++i) {
+                    cth[i] = std::cos(th[i]);
+                    sth[i] = std::sin(th[i]);
+                    jx[i] = 0.0;
+                    jy[i] = 0.0;
+                }
+                for (int i = 0; i < N; ++i) {
+                    double sxi = 0.0, syi = 0.0;
+                    for (int j = 0; j < N; ++j) {
+                        if (j == i) continue; // exact zero self-term
+                        double d = std::abs(x[i] - x[j]);
+                        if (d > kPi) d = 2.0 * kPi - d;
+                        if (d < R) {
+                            double w = eval_1d_nonsmooth(kind, R, d);
+                            sxi += w * cth[j];
+                            syi += w * sth[j];
+                        }
+                    }
+                    // Density normalization: f_0 integrates to 2*pi on [0, 2*pi), so 1/N * sum K_R(x-X_j) V_j estimates J/(2*pi)!
+                    // Multiply by 2*pi to match PDE convention int_{S^1} f dv = 1 + 0.25 cos(x).
+                    jx[i] = (2.0 * kPi / static_cast<double>(N)) * sxi;
+                    jy[i] = (2.0 * kPi / static_cast<double>(N)) * syi;
+                }
+                for (int i = 0; i < N; ++i) {
+                    double drift = jy[i] * cth[i] - jx[i] * sth[i];
+                    x[i] += cth[i] * dt;
+                    if (x[i] >= 2.0 * kPi) x[i] -= 2.0 * kPi;
+                    if (x[i] < 0.0) x[i] += 2.0 * kPi;
+                    th[i] += drift * dt + sq2dt * Z(rng);
+                }
+            }
+            double sc10 = 0.0, sc11 = 0.0;
+            for (int i = 0; i < N; ++i) {
+                double cx = std::cos(x[i]);
+                sc10 += cx;
+                sc11 += cx * std::cos(th[i]);
+            }
+            sum_c10 += sc10 / static_cast<double>(N);
+            sum_c11 += sc11 / static_cast<double>(N);
+        }
+        double e10 = sum_c10 / static_cast<double>(trials);
+        double e11 = sum_c11 / static_cast<double>(trials);
+        return std::pair<double, double>{e10, e11};
+    };
+    auto t6_ep = run_t6_particle_vs_pde(2, 512, 32, 2092601ULL);
+    auto t6_bx = run_t6_particle_vs_pde(3, 512, 32, 2092602ULL);
+    std::cout << "T6_SDE_epan_N512_cosX=" << t6_ep.first << "\n";
+    std::cout << "T6_SDE_epan_N512_cosXcosTh=" << t6_ep.second << "\n";
+    std::cout << "T6_SDE_box_N512_cosX=" << t6_bx.first << "\n";
+    std::cout << "T6_SDE_box_N512_cosXcosTh=" << t6_bx.second << "\n";
     return 0;
 }

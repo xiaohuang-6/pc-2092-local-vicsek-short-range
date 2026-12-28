@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Master verifier, ISO C++17 cross-check runner, SHA-256 manifest checker,
-and 26-test adversarial tamper suite for PC-2092 (PC-002092).
+and 29-test adversarial tamper suite for PC-2092 (PC-002092).
 
 Refuses python3 -O / PYTHONOPTIMIZE.
 Usage:
@@ -45,6 +45,7 @@ def run_recompute() -> None:
         "prove_theorem_3.py",
         "prove_theorem_4.py",
         "prove_theorem_5.py",
+        "prove_theorem_6.py",
         "audit_literature.py",
     ]:
         cmd = [sys.executable, "-B", os.path.join(SCRIPTS, script)]
@@ -115,7 +116,7 @@ def verify_no_pyc() -> int:
     return hits
 
 
-def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dict, cpp: dict) -> None:
+def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, t6: dict, aud: dict, cpp: dict) -> None:
     kv = cpp["kv"]
 
     # --- T1 checks ---
@@ -215,7 +216,23 @@ def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dic
         assert st5["generator_equals_sigma_Laplace_Beltrami"]
     assert t5["s1_angle_and_bias"]["s1_drift_equals_sin_diff"]
 
-    # --- C++17 PDE, algebraic, static i.i.d., and k=0 S^1 particle SDE checks ---
+    # --- T6 checks ---
+    l63 = t6["lemma_6_3_hormander_and_resolvent"]
+    assert l63["hormander_step1_verified_d2_3_4"] is True
+    assert l63["psi_derivative_bound_verified"] is True
+    assert l63["div_v_B_verified_d2_3_4"] is True
+    l64 = t6["lemmas_6_4_to_6_6_constants"]
+    assert l64["four_observable_ito_verified"] is True
+    assert l64["poissonization_stirling_verified_N1_to_50"] is True
+    for dk in ("d=2", "d=3"):
+        for kk in ("k=5", "k=20", "k=100", "k=400"):
+            rec = t6["resolvent_wei_gp_numerical"][dk][kk]
+            assert rec["wei_bound_holds"] is True
+            assert float(rec["Psi_Hk"]) > 0.0
+    assert t6["part_b_quantitative_rates"]["part_a_covers_AMISE_all_d_ge_2"] is True
+    assert t6["part_b_quantitative_rates"]["part_b_covers_AMISE_d2_d3"] is True
+
+    # --- C++17 PDE, algebraic, static i.i.d., k=0 S^1 SDE, and T6 non-smooth T^1 x S^1 SDE checks ---
     assert kv["PDE_local_mass_err"] < 1e-12
     assert kv["PDE_local_min_f"] > 0.0
     assert kv["PDE_local_max_f"] <= kv["PDE_T1_envelope_T0p25"]
@@ -238,17 +255,21 @@ def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dic
         gex = float(sw256[rkey]["exact_gibbs_N_E_Vbar2"])
         assert abs(emp - gex) < tol, f"Polar var rho={tag}: emp={emp} vs gibbs={gex}"
         assert abs(emp - lin) < tol, f"Polar var rho={tag}: emp={emp} vs lin_limit={lin}"
+    # T6 spatially inhomogeneous non-smooth interacting SDE (Epanechnikov & discontinuous box) vs local PDE
+    for kn in ("epan", "box"):
+        assert abs(kv[f"T6_SDE_{kn}_N512_cosX"] - kv["T6_PDE_local_cosX"]) < 0.04
+        assert abs(kv[f"T6_SDE_{kn}_N512_cosXcosTh"] - kv["T6_PDE_local_cosXcosTh"]) < 0.04
 
     # --- Audit checks ---
     assert aud["summary"]["checked_by_calculation_count"] == 8
     assert aud["summary"]["flagged_count"] >= 6
-    assert aud["summary"]["manual_reading_only_count"] == 11
+    assert aud["summary"]["manual_reading_only_count"] == 12
     for entry in aud["checked_by_calculation"]:
         assert isinstance(entry["flagged"], bool)
         assert "relative_residual" in entry
 
 
-def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dict, cpp: dict) -> int:
+def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, t6: dict, aud: dict, cpp: dict) -> int:
     import copy
 
     def must_fail(name: str, fn) -> None:
@@ -264,127 +285,142 @@ def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dict
 
     def t_01():
         x = copy.deepcopy(t1); x["spherical_constants"]["dimensions"]["d=2"]["alpha_d_arb"]["mid"] = "0.7071"
-        validate_all_data(x, t2, t3, t4, t5, aud, cpp)
+        validate_all_data(x, t2, t3, t4, t5, t6, aud, cpp)
     tests.append(("T1_bad_alpha2", t_01))
 
     def t_02():
         x = copy.deepcopy(t1); x["spherical_constants"]["dimensions"]["d=3"]["alpha_d_arb"]["mid"] = "0.5000"
-        validate_all_data(x, t2, t3, t4, t5, aud, cpp)
+        validate_all_data(x, t2, t3, t4, t5, t6, aud, cpp)
     tests.append(("T1_bad_alpha3", t_02))
 
     def t_03():
         x = copy.deepcopy(t1); x["lie_algebra_sec3"]["d=3"]["hypoelliptic_double_comm_coeff"] = -3
-        validate_all_data(x, t2, t3, t4, t5, aud, cpp)
+        validate_all_data(x, t2, t3, t4, t5, t6, aud, cpp)
     tests.append(("T1_bad_lie_comm", t_03))
 
     def t_04():
         x = copy.deepcopy(t1); x["lie_algebra_sec3"]["d=2"]["condensed_eq_3_1_matches_mod_sphere"] = False
-        validate_all_data(x, t2, t3, t4, t5, aud, cpp)
+        validate_all_data(x, t2, t3, t4, t5, t6, aud, cpp)
     tests.append(("T1_bad_eq31", t_04))
 
     def t_05():
         x = copy.deepcopy(t1); x["nonlocal_to_local_stability"]["gronwall_ode_verified"] = False
-        validate_all_data(x, t2, t3, t4, t5, aud, cpp)
+        validate_all_data(x, t2, t3, t4, t5, t6, aud, cpp)
     tests.append(("T1_bad_gronwall", t_05))
 
     def t_06():
         x = copy.deepcopy(t2); x["kernel_efficiency_arb"]["d=2"]["uniform_ball"]["eta_AMISE_ratio"]["mid"] = "0.99"
-        validate_all_data(t1, x, t3, t4, t5, aud, cpp)
+        validate_all_data(t1, x, t3, t4, t5, t6, aud, cpp)
     tests.append(("T2_ball_beats_epanechnikov", t_06))
 
     def t_07():
         x = copy.deepcopy(t2); x["kernel_efficiency_arb"]["d=3"]["epanechnikov"]["eta_AMISE_ratio"]["mid"] = "1.05"
-        validate_all_data(t1, x, t3, t4, t5, aud, cpp)
+        validate_all_data(t1, x, t3, t4, t5, t6, aud, cpp)
     tests.append(("T2_epan_not_unit", t_07))
 
     def t_08():
         x = copy.deepcopy(t2); x["scaling_regime_comparison"]["dimension_table"]["d=5"]["issue_9314_contains_AMISE"] = True
-        validate_all_data(t1, x, t3, t4, t5, aud, cpp)
+        validate_all_data(t1, x, t3, t4, t5, t6, aud, cpp)
     tests.append(("T2_bad_9314_d5", t_08))
 
     def t_09():
         x = copy.deepcopy(t2); x["amise_and_poisson"]["poisson_pgf_limit_verified"] = False
-        validate_all_data(t1, x, t3, t4, t5, aud, cpp)
+        validate_all_data(t1, x, t3, t4, t5, t6, aud, cpp)
     tests.append(("T2_bad_poisson", t_09))
 
     def t_10():
         x = copy.deepcopy(t3); x["bessel_shells_and_minima"]["d=2"]["uniform_ball"]["first_min_Khat"] = "0.05"
-        validate_all_data(t1, t2, x, t4, t5, aud, cpp)
+        validate_all_data(t1, t2, x, t4, t5, t6, aud, cpp)
     tests.append(("T3_no_neg_shell", t_10))
 
     def t_11():
         x = copy.deepcopy(t3); x["spectral_table_d2"]["supercritical_rho3p0_shear_cutoffs"]["local_R0"]["k_c"] = "2.50"
-        validate_all_data(t1, t2, x, t4, t5, aud, cpp)
+        validate_all_data(t1, t2, x, t4, t5, t6, aud, cpp)
     tests.append(("T3_bad_kc_local", t_11))
 
     def t_12():
         x = copy.deepcopy(t3); x["spectral_table_d2"]["subcritical_rho1p5_k1p0"]["R=0.5"]["gaussian"]["lam0_re"] = "-0.10"
-        validate_all_data(t1, t2, x, t4, t5, aud, cpp)
+        validate_all_data(t1, t2, x, t4, t5, t6, aud, cpp)
     tests.append(("T3_bad_lam_gauss", t_12))
 
     def t_13():
         x = copy.deepcopy(t3); x["spectral_table_d2"]["anti_aligning_shell_test_d2_rho2p5"]["ball_damps_faster_than_free_BM"] = False
-        validate_all_data(t1, t2, x, t4, t5, aud, cpp)
+        validate_all_data(t1, t2, x, t4, t5, t6, aud, cpp)
     tests.append(("T3_bad_antialign", t_13))
 
     def t_14():
         x = copy.deepcopy(t4); x["vmf_roots_certified"]["d=2"]["rho_over_d=1.5"]["kappa"] = "9.99"
-        validate_all_data(t1, t2, t3, x, t5, aud, cpp)
+        validate_all_data(t1, t2, t3, x, t5, t6, aud, cpp)
     tests.append(("T4_bad_vmf_d2", t_14))
 
     def t_15():
         x = copy.deepcopy(t4); x["finite_N_spatial_mode_lyapunov_d2"]["spatial_mode_table_d2"]["k0_rho1p5_linearized_limit"]["N_E_J_k_sq"] = 2.0
-        validate_all_data(t1, t2, t3, x, t5, aud, cpp)
+        validate_all_data(t1, t2, t3, x, t5, t6, aud, cpp)
     tests.append(("T4_bad_polar_var_k0_lin", t_15))
 
     def t_15b():
         x = copy.deepcopy(t4); x["finite_N_polar_gibbs_bounds"]["d2_rho1_finite_N_sequence"]["N=2"]["exact_gibbs_N_E_Vbar2"] = "2.0"
-        validate_all_data(t1, t2, t3, x, t5, aud, cpp)
+        validate_all_data(t1, t2, t3, x, t5, t6, aud, cpp)
     tests.append(("T4_bad_gibbs_n2_equals_2", t_15b))
 
     def t_16():
         x = copy.deepcopy(t5); x["stratonovich_to_ito"]["d=3"]["ito_norm_drift_zero"] = False
-        validate_all_data(t1, t2, t3, t4, x, aud, cpp)
+        validate_all_data(t1, t2, t3, t4, x, t6, aud, cpp)
     tests.append(("T5_bad_ito_norm", t_16))
 
     def t_17():
         x = copy.deepcopy(cpp); x["kv"]["PDE_ball_rate_ratio"] = 2.0
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_bad_ball_O_R2", t_17))
 
     def t_18():
         x = copy.deepcopy(cpp); x["kv"]["PDE_local_max_f"] = x["kv"]["PDE_T1_envelope_T0p25"] + 1.0
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_exceeds_T1_envelope", t_18))
 
     def t_19():
         x = copy.deepcopy(cpp); x["kv"]["PDE_local_mass_err"] = 1e-3
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_mass_drift", t_19))
 
     def t_20():
         x = copy.deepcopy(cpp); x["kv"]["ALG_self_interaction_diff"] = 1e-6
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_nonzero_self_term", t_20))
 
     def t_21():
         x = copy.deepcopy(cpp); x["kv"]["IID_fixed_m8_N800_mse"] = 0.001
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_fake_iid_fixed_m8_decay", t_21))
 
     def t_22():
         x = copy.deepcopy(cpp); x["kv"]["SDE_polar_var_rho10_emp"] = 5.0
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_bad_polar_var_sde", t_22))
 
     def t_22b():
         x = copy.deepcopy(cpp); x["kv"]["SDE_polar_var_N2_rho10_emp"] = 2.0
-        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
     tests.append(("CPP_bad_polar_var_n2_sde", t_22b))
+
+    def t_25():
+        x = copy.deepcopy(t6); x["lemma_6_3_hormander_and_resolvent"]["hormander_step1_verified_d2_3_4"] = False
+        validate_all_data(t1, t2, t3, t4, t5, x, aud, cpp)
+    tests.append(("T6_bad_hormander", t_25))
+
+    def t_26():
+        x = copy.deepcopy(t6); x["resolvent_wei_gp_numerical"]["d=2"]["k=400"]["wei_bound_holds"] = False
+        validate_all_data(t1, t2, t3, t4, t5, x, aud, cpp)
+    tests.append(("T6_bad_wei_gp", t_26))
+
+    def t_27():
+        x = copy.deepcopy(cpp); x["kv"]["T6_SDE_box_N512_cosXcosTh"] = 9.99
+        validate_all_data(t1, t2, t3, t4, t5, t6, aud, x)
+    tests.append(("CPP_bad_t6_box_sde", t_27))
 
     def t_23():
         x = copy.deepcopy(aud); x["summary"]["checked_by_calculation_count"] = 99
-        validate_all_data(t1, t2, t3, t4, t5, x, cpp)
+        validate_all_data(t1, t2, t3, t4, t5, t6, x, cpp)
     tests.append(("AUD_bad_count", t_23))
 
     def t_24():
@@ -418,10 +454,11 @@ def main() -> None:
     t3 = load_json("results_t3.json")
     t4 = load_json("results_t4.json")
     t5 = load_json("results_t5.json")
+    t6 = load_json("results_t6.json")
     aud = load_json("audit_report.json")
 
-    validate_all_data(t1, t2, t3, t4, t5, aud, cpp)
-    n_tamper = run_tamper_suite(t1, t2, t3, t4, t5, aud, cpp)
+    validate_all_data(t1, t2, t3, t4, t5, t6, aud, cpp)
+    n_tamper = run_tamper_suite(t1, t2, t3, t4, t5, t6, aud, cpp)
     pyc = verify_no_pyc()
 
     if not args.skip_manifest:
@@ -431,7 +468,7 @@ def main() -> None:
         man_str = "skipped (--skip-manifest)"
 
     print(f"CHECK_ALL PASS")
-    print(f"  T1-T5 + audit + C++17 cross-check: OK ({len(cpp['raw_lines'])} C++17 lines)")
+    print(f"  T1-T6 + audit + C++17 cross-check: OK ({len(cpp['raw_lines'])} C++17 lines)")
     print(f"  TAMPER_TESTS: {n_tamper}/{n_tamper} rejected")
     print(f"  MANIFEST: {man_str}")
     print(f"  PYC_COUNT={pyc}")

@@ -1,0 +1,225 @@
+{
+  "lemma_6_3_hormander_and_resolvent": {
+    "dimension_exponents": {
+      "d=2": {
+        "gamma_d": "1/2",
+        "gamma_time_layer": "1/200",
+        "ladder_steps_K": 1,
+        "outside_grad_exponent": "-1/4",
+        "outside_res_exponent": "-1/2",
+        "q0_L2_to_Linf": "25/2",
+        "q_L1_to_Linf": "25",
+        "resolvent_power_beta_d": "1/6",
+        "slab_exponent": "-1/12"
+      },
+      "d=3": {
+        "gamma_d": "1/2",
+        "gamma_time_layer": "1/248",
+        "ladder_steps_K": 1,
+        "outside_grad_exponent": "-1/4",
+        "outside_res_exponent": "-1/2",
+        "q0_L2_to_Linf": "31/2",
+        "q_L1_to_Linf": "31",
+        "resolvent_power_beta_d": "1/6",
+        "slab_exponent": "-1/12"
+      },
+      "d=4": {
+        "gamma_d": "1/3",
+        "gamma_time_layer": "1/592",
+        "ladder_steps_K": 2,
+        "outside_grad_exponent": "-5/18",
+        "outside_res_exponent": "-5/9",
+        "q0_L2_to_Linf": "37",
+        "q_L1_to_Linf": "74",
+        "resolvent_power_beta_d": "1/9",
+        "slab_exponent": "-1/18"
+      },
+      "d=5": {
+        "gamma_d": "1/4",
+        "gamma_time_layer": "1/880",
+        "ladder_steps_K": 2,
+        "outside_grad_exponent": "-7/24",
+        "outside_res_exponent": "-7/12",
+        "q0_L2_to_Linf": "55",
+        "q_L1_to_Linf": "110",
+        "resolvent_power_beta_d": "1/12",
+        "slab_exponent": "-1/24"
+      },
+      "d=6": {
+        "gamma_d": "1/5",
+        "gamma_time_layer": "1/1464",
+        "ladder_steps_K": 3,
+        "outside_grad_exponent": "-3/10",
+        "outside_res_exponent": "-3/5",
+        "q0_L2_to_Linf": "183/2",
+        "q_L1_to_Linf": "183",
+        "resolvent_power_beta_d": "1/15",
+        "slab_exponent": "-1/30"
+      }
+    },
+    "div_v_B_verified_d2_3_4": true,
+    "hormander_step1_verified_d2_3_4": true,
+    "psi_derivative_bound_verified": true,
+    "resolvent_contradiction_sum": "73/80"
+  },
+  "lemmas_6_4_to_6_6_constants": {
+    "absorption_Q_factor_at_kap_quarter": "5/4 * (Ua + 2*S)",
+    "exp_martingale_denom": "20 * M * (Ua + 2*r)",
+    "four_observable_ito_verified": true,
+    "martingale_qv_factor": "10 * M * (Ua + 2*r) / N",
+    "occupation_leading_coeff": "3/16 (< 1/2)",
+    "pinsker_TV_bound": "sqrt(k * exp(2*Lambda*T) * sqrt(T) / 8) * eps",
+    "poissonization_stirling_verified_N1_to_50": true
+  },
+  "part_b_quantitative_rates": {
+    "numerical_table": {
+      "d=2_AMISE_Rstar": {
+        "N=1e12": {
+          "N_R_2d": "10000.00000",
+          "R_star": "0.01000000000",
+          "delta_R_ball_O_R2": "2.500000000e-5",
+          "delta_R_epan_O_R2": "1.666666667e-5",
+          "m_N_star": "100000000.0",
+          "pinsker_sqrt_inv_NRd": "0.0001000000000",
+          "trunc_term_inv_NR2d": "0.0001000000000",
+          "trunc_term_lnN_over_NRd": "2.763102112e-7"
+        },
+        "N=1e18": {
+          "N_R_2d": "1000000.000",
+          "R_star": "0.001000000000",
+          "delta_R_ball_O_R2": "2.500000000e-7",
+          "delta_R_epan_O_R2": "1.666666667e-7",
+          "m_N_star": "1.000000000e+12",
+          "pinsker_sqrt_inv_NRd": "1.000000000e-6",
+          "trunc_term_inv_NR2d": "1.000000000e-6",
+          "trunc_term_lnN_over_NRd": "4.144653167e-11"
+        },
+        "N=1e6": {
+          "N_R_2d": "100.0000000",
+          "R_star": "0.1000000000",
+          "delta_R_ball_O_R2": "0.002500000000",
+          "delta_R_epan_O_R2": "0.001666666667",
+          "m_N_star": "10000.00000",
+          "pinsker_sqrt_inv_NRd": "0.01000000000",
+          "trunc_term_inv_NR2d": "0.01000000000",
+          "trunc_term_lnN_over_NRd": "0.001381551056"
+        }
+      },
+      "d=3_AMISE_Rstar": {
+        "N=1e12": {
+          "N_R_2d": "51.79474679",
+          "R_star": "0.01930697729",
+          "delta_R_ball_O_R2": "0.0001118278116",
+          "delta_R_epan_O_R2": "7.987700829e-5",
+          "m_N_star": "7196856.730",
+          "pinsker_sqrt_inv_NRd": "0.0003727593720",
+          "trunc_term_inv_NR2d": "0.01930697729",
+          "trunc_term_lnN_over_NRd": "3.839317935e-6"
+        },
+        "N=1e18": {
+          "N_R_2d": "372.7593720",
+          "R_star": "0.002682695795",
+          "delta_R_ball_O_R2": "2.159057019e-6",
+          "delta_R_epan_O_R2": "1.542183585e-6",
+          "m_N_star": "1.930697729e+10",
+          "pinsker_sqrt_inv_NRd": "7.196856730e-6",
+          "trunc_term_inv_NR2d": "0.002682695795",
+          "trunc_term_lnN_over_NRd": "2.146712613e-9"
+        },
+        "N=1e6": {
+          "N_R_2d": "7.196856730",
+          "R_star": "0.1389495494",
+          "delta_R_ball_O_R2": "0.005792093187",
+          "delta_R_epan_O_R2": "0.004137209419",
+          "m_N_star": "2682.695795",
+          "pinsker_sqrt_inv_NRd": "0.01930697729",
+          "trunc_term_inv_NR2d": "0.1389495494",
+          "trunc_term_lnN_over_NRd": "0.005149861040"
+        }
+      }
+    },
+    "part_a_covers_AMISE_all_d_ge_2": true,
+    "part_b_covers_AMISE_d2_d3": true
+  },
+  "precision_dps": 84,
+  "problem": "PC-2092",
+  "resolvent_wei_gp_numerical": {
+    "d=2": {
+      "k=100": {
+        "Psi_Hk": 4.29304412,
+        "Psi_over_k_beta_d": 1.99265456,
+        "Psi_over_sqrt_k": 0.42930441,
+        "semigroup_norm": 0.12083585,
+        "t_eval": 0.46415888,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 0.655827
+      },
+      "k=20": {
+        "Psi_Hk": 1.88516164,
+        "Psi_over_k_beta_d": 1.14422191,
+        "Psi_over_sqrt_k": 0.42153496,
+        "semigroup_norm": 0.32356256,
+        "t_eval": 0.60696223,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 1.53200053
+      },
+      "k=400": {
+        "Psi_Hk": 9.82996498,
+        "Psi_over_k_beta_d": 3.62139006,
+        "Psi_over_sqrt_k": 0.49149825,
+        "semigroup_norm": 0.03064614,
+        "t_eval": 0.36840315,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 0.12865849
+      },
+      "k=5": {
+        "Psi_Hk": 0.91042308,
+        "Psi_over_k_beta_d": 0.69622283,
+        "Psi_over_sqrt_k": 0.40715358,
+        "semigroup_norm": 0.67065018,
+        "t_eval": 0.76472449,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 2.3978524
+      }
+    },
+    "d=3": {
+      "k=100": {
+        "Psi_Hk": 7.47969938,
+        "Psi_over_k_beta_d": 3.47176891,
+        "Psi_over_sqrt_k": 0.74796994,
+        "semigroup_norm": 0.01746179,
+        "t_eval": 0.46415888,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 0.14942322
+      },
+      "k=20": {
+        "Psi_Hk": 3.05631016,
+        "Psi_over_k_beta_d": 1.85506483,
+        "Psi_over_sqrt_k": 0.68341173,
+        "semigroup_norm": 0.13156862,
+        "t_eval": 0.60696223,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 0.75256455
+      },
+      "k=400": {
+        "Psi_Hk": 19.49508415,
+        "Psi_over_k_beta_d": 7.18205041,
+        "Psi_over_sqrt_k": 0.97475421,
+        "semigroup_norm": 0.00108062,
+        "t_eval": 0.36840315,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 0.00365648
+      },
+      "k=5": {
+        "Psi_Hk": 1.27396237,
+        "Psi_over_k_beta_d": 0.97423023,
+        "Psi_over_sqrt_k": 0.56973329,
+        "semigroup_norm": 0.6068833,
+        "t_eval": 0.76472449,
+        "wei_bound_holds": true,
+        "wei_gp_upper_bound": 1.81587256
+      }
+    }
+  },
+  "theorem": "Theorem 6 \u2014 Joint particle-to-kinetic TV limit for non-smooth K in L^infty_c (N R_N^d -> inf) and quantitative nonlocal-reference TV rate (N R_N^{2d} -> inf)"
+}

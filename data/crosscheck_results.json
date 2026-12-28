@@ -50,7 +50,13 @@
     "T3_lam_R0p5_gauss": -0.20240177453729,
     "T3_lam_local": -0.15756221028616,
     "T4_vmf_d2_rho3": 2.17247615287906,
-    "T4_vmf_d3_rho4p5": 3.04068105044806
+    "T4_vmf_d3_rho4p5": 3.04068105044806,
+    "T6_PDE_local_cosX": 0.1231324974,
+    "T6_PDE_local_cosXcosTh": 0.0431592305,
+    "T6_SDE_box_N512_cosX": 0.118751633,
+    "T6_SDE_box_N512_cosXcosTh": 0.053661933,
+    "T6_SDE_epan_N512_cosX": 0.1311292367,
+    "T6_SDE_epan_N512_cosXcosTh": 0.0431206441
   },
   "raw_lines": [
     "T1_alpha_d2=0.31830988618379",
@@ -103,6 +109,12 @@
     "SDE_polar_var_rho10_emp=1.8422756721",
     "SDE_polar_var_rho10_lin_limit=2.0000000000",
     "SDE_polar_var_rho15_emp=4.1572787609",
-    "SDE_polar_var_rho15_lin_limit=4.0000000000"
+    "SDE_polar_var_rho15_lin_limit=4.0000000000",
+    "T6_PDE_local_cosX=0.1231324974",
+    "T6_PDE_local_cosXcosTh=0.0431592305",
+    "T6_SDE_epan_N512_cosX=0.1311292367",
+    "T6_SDE_epan_N512_cosXcosTh=0.0431206441",
+    "T6_SDE_box_N512_cosX=0.1187516330",
+    "T6_SDE_box_N512_cosXcosTh=0.0536619330"
   ]
 }

@@ -229,9 +229,14 @@ def build_audit() -> dict:
             "note": "Quantitative relative entropy and modulated energy estimates on whole space for convolution interaction forces under Oelschlager moderate scaling (first-order Euclidean SDEs).",
         },
         {
-            "source": "OpenRSI Physics Commons Issues #9314 (closed, AI-checked) & #10895 (open)",
+            "source": "arXiv:1811.11904v1 (Wei, 2018; Sci. China Math. 64(3), 507-518, 2021)",
             "status": "manual_reading_only",
-            "note": "#9314 proved N R^{2d} -> inf on the flat torus for smooth compactly supported kernels via stopped path entropy; #10895 addresses N R^d -> inf on T^d and R^d (d>=2) for smooth approximate-identity kernels with ||K_R||_inf <= C R^{-d}. Neither addresses non-smooth kernels, sharp alpha_d L^infty bounds, AMISE/Epanechnikov optimality, finite-R Fokker-Planck dispersion/Bessel shells, vMF bifurcation, exact finite-N k=0 Gibbs polar-variance bounds, or linearized spatial mode-k fluctuation susceptibility.",
+            "note": "Diffusion and mixing in fluid flow via the resolvent estimate. PDF pp. 1-3 extracted and inspected: Theorem 1.3 gives the sharp Gearhart-Pruss bound ||e^{-tH}|| <= e^{-t Psi(H) + pi/2} for any m-accretive operator H on a Hilbert space, used in Theorem 6 Lemma 6.3.",
+        },
+        {
+            "source": "OpenRSI Physics Commons Issues #9314 (closed, accepted) & #10895 (closed, accepted)",
+            "status": "manual_reading_only",
+            "note": "#9314 (fykuang02, accepted) proved N R^{2d} -> inf on T^d for smooth compactly supported kernels via stopped path entropy; #10895 (bochencs, accepted) proved N R^d -> inf on T^d and R^d (d>=2) for smooth approximate-identity kernels with ||K_R||_inf <= C R^{-d} via 4-observable backward kinetic smoothing and synchronous coupling. Theorem 6 builds on #10895's 4-observable martingale / dyadic-block scheme, extending joint convergence to arbitrary non-smooth K in L^infty_c (incl. Epanechnikov K_E and discontinuous uniform ball K_B) with TV convergence of all fixed k-particle path marginals, self-contained Lemma 6.3 resolvent smoothing, and explicit quantitative TV rate (Part (b)).",
         },
     ]
 
