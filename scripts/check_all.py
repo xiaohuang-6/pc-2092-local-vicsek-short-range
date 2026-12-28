@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Master verifier, ISO C++17 cross-check runner, SHA-256 manifest checker,
-and 24-test adversarial tamper suite for PC-2092 (PC-002092).
+and 26-test adversarial tamper suite for PC-2092 (PC-002092).
 
 Refuses python3 -O / PYTHONOPTIMIZE.
 Usage:
@@ -134,7 +134,7 @@ def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dic
     assert t1["nondim_and_riccati"]["riccati_ode_verified"]
     assert t1["nondim_and_riccati"]["riccati_fixed_point_verified"]
     assert t1["nonlocal_to_local_stability"]["gronwall_ode_verified"]
-    assert t1["nonlocal_to_local_stability"]["omega_R2_witness_verified"]
+    assert t1["nonlocal_to_local_stability"]["convolution_defect_omega_R2_verified"]
     # C++17 vs T1 alpha_d quadrature (d=2..6)
     for d in range(2, 7):
         py_a = float(t1["spherical_constants"]["dimensions"][f"d={d}"]["alpha_d_arb"]["mid"])
@@ -187,8 +187,24 @@ def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dic
     assert t4["vmf_bifurcation_sympy"]["d3_matches_langevin_to_k7"] is True
     assert abs(float(t4["vmf_roots_certified"]["d=2"]["rho_over_d=1.5"]["kappa"]) - kv["T4_vmf_d2_rho3"]) < 1e-10
     assert abs(float(t4["vmf_roots_certified"]["d=3"]["rho_over_d=1.5"]["kappa"]) - kv["T4_vmf_d3_rho4p5"]) < 1e-10
+    # Finite-N exact Gibbs polar variance & two-sided O(1/N) bound
+    gb = t4["finite_N_polar_gibbs_bounds"]
+    d2r1 = gb["d2_rho1_finite_N_sequence"]
+    assert abs(float(d2r1["N=1"]["exact_gibbs_N_E_Vbar2"]) - 1.0) < 1e-12
+    assert abs(float(d2r1["N=2"]["exact_gibbs_N_E_Vbar2"]) - kv["SDE_polar_var_N2_rho10_gibbs"]) < 1e-9
+    assert 1.24 < float(d2r1["N=2"]["exact_gibbs_N_E_Vbar2"]) < 1.25
+    for seq in (d2r1, gb["d2_N256_rho_sweep"], gb["higher_d_checks"]):
+        for rec in seq.values():
+            ev = float(rec["exact_gibbs_N_E_Vbar2"])
+            ll = float(rec["linearized_limit_d_over_d_minus_rho"])
+            ls = float(rec["lb_simple"])
+            lt = float(rec["lb_tight"])
+            if float(rec["rho"]) > 0.0:
+                assert ls < lt < ev < ll, f"Gibbs bound violation: {rec}"
+            else:
+                assert abs(ev - ll) < 1e-12
     ly = t4["finite_N_spatial_mode_lyapunov_d2"]["spatial_mode_table_d2"]
-    assert abs(ly["k0_rho1p5_exact"]["N_E_J_k_sq"] - 4.0) < 1e-9
+    assert abs(ly["k0_rho1p5_linearized_limit"]["N_E_J_k_sq"] - 4.0) < 1e-9
     assert abs(ly["k1_rho0_free"]["N_E_J_k_sq"] - 1.0) < 1e-9
     assert ly["k1_rho1p5_local_R0"]["N_E_J_k_sq"] > ly["k1_rho1p5_R0p5_gaussian"]["N_E_J_k_sq"]
 
@@ -199,23 +215,29 @@ def validate_all_data(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dic
         assert st5["generator_equals_sigma_Laplace_Beltrami"]
     assert t5["s1_angle_and_bias"]["s1_drift_equals_sin_diff"]
 
-    # --- C++17 PDE & SDE checks ---
+    # --- C++17 PDE, algebraic, static i.i.d., and k=0 S^1 particle SDE checks ---
     assert kv["PDE_local_mass_err"] < 1e-12
     assert kv["PDE_local_min_f"] > 0.0
     assert kv["PDE_local_max_f"] <= kv["PDE_T1_envelope_T0p25"]
     for kn in ("gauss", "epan", "ball"):
         assert kv[f"PDE_{kn}_err_R0p1"] < kv[f"PDE_{kn}_err_R0p2"]
         assert 3.7 <= kv[f"PDE_{kn}_rate_ratio"] <= 4.3, f"Bad O(R^2) ratio for {kn}: {kv[f'PDE_{kn}_rate_ratio']}"
-    assert kv["SDE_self_interaction_diff"] == 0.0
-    # Subcritical m_N = 8 does NOT collapse toward 0 when N quadruples (200 -> 800)
-    assert kv["SDE_subcrit_m8_N800_mse"] > 0.5 * kv["SDE_subcrit_m8_N200_mse"]
-    # Optimal scaling R* ~ N^{-1/6}: MSE drops sharply from N=400 to N=3200 (ratio > 2.2)
-    assert kv["SDE_opt_epan_decay_ratio"] > 2.2
-    # Finite-N polar variance matches 2/(2-rho) within Monte Carlo tolerance
-    for tag, tol in [("0", 0.15), ("5", 0.20), ("10", 0.30), ("15", 0.80)]:
+    assert kv["ALG_self_interaction_diff"] == 0.0
+    # Static i.i.d. field MSE at fixed m_N = 8 stays O(1) when N quadruples (200 -> 800)
+    assert kv["IID_fixed_m8_N800_mse"] > 0.5 * kv["IID_fixed_m8_N200_mse"]
+    # Static i.i.d. optimal scaling R* ~ N^{-1/6}: MSE drops sharply from N=400 to N=3200 (ratio > 2.2)
+    assert kv["IID_opt_epan_decay_ratio"] > 2.2
+    # Spatially homogeneous (k=0) interacting S^1 SDE: exact small-N values (NOT linearized limit 2.0!)
+    assert abs(kv["SDE_polar_var_N1_rho10_emp"] - 1.0) < 1e-12
+    assert abs(kv["SDE_polar_var_N2_rho10_emp"] - kv["SDE_polar_var_N2_rho10_gibbs"]) < 0.05
+    # N=256 sweep matches BOTH exact finite-N Gibbs value and linearized N->inf limit 2/(2-rho) within MC tol
+    sw256 = gb["d2_N256_rho_sweep"]
+    for tag, rkey, tol in [("0", "rho=0.0", 0.15), ("5", "rho=0.5", 0.20), ("10", "rho=1.0", 0.30), ("15", "rho=1.5", 0.80)]:
         emp = kv[f"SDE_polar_var_rho{tag}_emp"]
-        exc = kv[f"SDE_polar_var_rho{tag}_exact"]
-        assert abs(emp - exc) < tol, f"Polar var rho={tag}: emp={emp} vs exact={exc}"
+        lin = kv[f"SDE_polar_var_rho{tag}_lin_limit"]
+        gex = float(sw256[rkey]["exact_gibbs_N_E_Vbar2"])
+        assert abs(emp - gex) < tol, f"Polar var rho={tag}: emp={emp} vs gibbs={gex}"
+        assert abs(emp - lin) < tol, f"Polar var rho={tag}: emp={emp} vs lin_limit={lin}"
 
     # --- Audit checks ---
     assert aud["summary"]["checked_by_calculation_count"] == 8
@@ -311,9 +333,14 @@ def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dict
     tests.append(("T4_bad_vmf_d2", t_14))
 
     def t_15():
-        x = copy.deepcopy(t4); x["finite_N_spatial_mode_lyapunov_d2"]["spatial_mode_table_d2"]["k0_rho1p5_exact"]["N_E_J_k_sq"] = 2.0
+        x = copy.deepcopy(t4); x["finite_N_spatial_mode_lyapunov_d2"]["spatial_mode_table_d2"]["k0_rho1p5_linearized_limit"]["N_E_J_k_sq"] = 2.0
         validate_all_data(t1, t2, t3, x, t5, aud, cpp)
-    tests.append(("T4_bad_polar_var_k0", t_15))
+    tests.append(("T4_bad_polar_var_k0_lin", t_15))
+
+    def t_15b():
+        x = copy.deepcopy(t4); x["finite_N_polar_gibbs_bounds"]["d2_rho1_finite_N_sequence"]["N=2"]["exact_gibbs_N_E_Vbar2"] = "2.0"
+        validate_all_data(t1, t2, t3, x, t5, aud, cpp)
+    tests.append(("T4_bad_gibbs_n2_equals_2", t_15b))
 
     def t_16():
         x = copy.deepcopy(t5); x["stratonovich_to_ito"]["d=3"]["ito_norm_drift_zero"] = False
@@ -336,19 +363,24 @@ def run_tamper_suite(t1: dict, t2: dict, t3: dict, t4: dict, t5: dict, aud: dict
     tests.append(("CPP_mass_drift", t_19))
 
     def t_20():
-        x = copy.deepcopy(cpp); x["kv"]["SDE_self_interaction_diff"] = 1e-6
+        x = copy.deepcopy(cpp); x["kv"]["ALG_self_interaction_diff"] = 1e-6
         validate_all_data(t1, t2, t3, t4, t5, aud, x)
     tests.append(("CPP_nonzero_self_term", t_20))
 
     def t_21():
-        x = copy.deepcopy(cpp); x["kv"]["SDE_subcrit_m8_N800_mse"] = 0.001
+        x = copy.deepcopy(cpp); x["kv"]["IID_fixed_m8_N800_mse"] = 0.001
         validate_all_data(t1, t2, t3, t4, t5, aud, x)
-    tests.append(("CPP_fake_subcrit_decay", t_21))
+    tests.append(("CPP_fake_iid_fixed_m8_decay", t_21))
 
     def t_22():
         x = copy.deepcopy(cpp); x["kv"]["SDE_polar_var_rho10_emp"] = 5.0
         validate_all_data(t1, t2, t3, t4, t5, aud, x)
     tests.append(("CPP_bad_polar_var_sde", t_22))
+
+    def t_22b():
+        x = copy.deepcopy(cpp); x["kv"]["SDE_polar_var_N2_rho10_emp"] = 2.0
+        validate_all_data(t1, t2, t3, t4, t5, aud, x)
+    tests.append(("CPP_bad_polar_var_n2_sde", t_22b))
 
     def t_23():
         x = copy.deepcopy(aud); x["summary"]["checked_by_calculation_count"] = 99

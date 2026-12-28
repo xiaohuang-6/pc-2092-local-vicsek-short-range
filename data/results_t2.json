@@ -434,5 +434,5 @@
       }
     }
   },
-  "theorem": "Theorem 2 \u2014 Subcritical breakdown, AMISE optimal R*(N), Epanechnikov optimality, scaling map"
+  "theorem": "Theorem 2 \u2014 Static i.i.d. empirical-field variance, AMISE optimal R*(N), Epanechnikov optimality, scaling map"
 }

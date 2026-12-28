@@ -4,7 +4,8 @@
 //   (3) T3: Bessel J_nu shells, complex tridiagonal dispersion & cutoffs k_c
 //   (4) T4: vMF self-consistency roots kappa(rho) for d=2,3
 //   (5) T1/T3: Nonlinear kinetic Vicsek PDE solver (local vs nonlocal R->0)
-//   (6) T2/T4/T5: Microscopic N-particle Vicsek SDE simulator on T^2 x S^1
+//   (6) T2: Static i.i.d. sampling empirical-field MSE on [0,1)^2 (NOT a particle SDE)
+//   (7) T4/T5: Spatially homogeneous (k=0) interacting N-particle SDE on S^1 + algebraic self-interaction check
 //
 // Compile: g++ -std=c++17 -O2 -Wall -Wextra -Werror crosscheck.cpp -o crosscheck_bin
 // No external libraries; deterministic fixed-seed std::mt19937_64.
@@ -402,9 +403,10 @@ double simulate_field_mse(int kind, int N, double R, int trials, uint64_t seed) 
     return tot_mse / static_cast<double>(trials);
 }
 
-// Finite-N subcritical polar variance law on S^1 (k=0, exact angle-coord EM):
+// Finite-N subcritical polar variance for spatially homogeneous (k=0) SDE on S^1 (exact angle-coord EM):
 // d theta_k = (rho/N) sum_i sin(theta_i - theta_k) dt + sqrt(2) dW_k
-// Exact stationary prediction: N * E[|V_bar|^2] = 2 / (2 - rho)
+// Linearized / N->inf limit: N * E[|V_bar|^2] -> 2 / (2 - rho) (NOT exact at finite N for rho > 0;
+// at N=1 it equals 1 identically, and at N=2 it equals 1 + I_1(rho/2)/I_0(rho/2)).
 double simulate_polar_var(double rho, int N, int steps, int burn, uint64_t seed) {
     std::mt19937_64 rng(seed);
     std::uniform_real_distribution<double> U(0.0, 2.0 * kPi);
@@ -540,36 +542,45 @@ int main() {
         std::cout << "PDE_" << kn << "_rate_ratio=" << (e1 / e2) << "\n";
     }
 
-    // 6. Microscopic N-particle SDE checks
-    // 6a. Self-interaction exact zero check
+    // 6. Algebraic self-interaction check, static i.i.d. empirical-field sampling, and k=0 S^1 particle SDE
+    // 6a. Algebraic self-interaction exact zero check: sin(theta_0 - theta_0) == 0
     double th_self[3] = {0.3, 1.1, 2.5};
     double d_incl = 0.0, d_excl = 0.0;
     for (int i = 0; i < 3; ++i) {
         d_incl += std::sin(th_self[i] - th_self[0]);
         if (i != 0) d_excl += std::sin(th_self[i] - th_self[0]);
     }
-    std::cout << "SDE_self_interaction_diff=" << std::abs(d_incl - d_excl) << "\n";
+    std::cout << "ALG_self_interaction_diff=" << std::abs(d_incl - d_excl) << "\n";
 
-    // 6b. Subcritical fixed m_N = N*R^2 = 8 (Gaussian R = sqrt(8/N)) -> RMSE does NOT vanish!
+    // 6b. Static i.i.d. sampling (NOT a particle SDE): fixed m_N = N*R^2 = 8 (Epanechnikov, kind=2, R = sqrt(8/N))
     double mse_sub_200 = simulate_field_mse(2, 200, std::sqrt(8.0 / 200.0), 16, 2092001ULL);
     double mse_sub_800 = simulate_field_mse(2, 800, std::sqrt(8.0 / 800.0), 12, 2092002ULL);
-    std::cout << "SDE_subcrit_m8_N200_mse=" << mse_sub_200 << "\n";
-    std::cout << "SDE_subcrit_m8_N800_mse=" << mse_sub_800 << "\n";
+    std::cout << "IID_fixed_m8_N200_mse=" << mse_sub_200 << "\n";
+    std::cout << "IID_fixed_m8_N800_mse=" << mse_sub_800 << "\n";
 
-    // 6c. Optimal scaling R* = c * N^{-1/6} for Epanechnikov (c=0.45): N=400 vs N=3200 (ratio ~ 4.0 = 8^{2/3})
+    // 6c. Static i.i.d. sampling (NOT a particle SDE): optimal scaling R* = c * N^{-1/6} for Epanechnikov (c=0.45): N=400 vs N=3200
     double mse_opt_400 = simulate_field_mse(2, 400, 0.45 * std::pow(400.0, -1.0 / 6.0), 24, 2092011ULL);
     double mse_opt_3200 = simulate_field_mse(2, 3200, 0.45 * std::pow(3200.0, -1.0 / 6.0), 12, 2092012ULL);
-    std::cout << "SDE_opt_epan_N400_mse=" << mse_opt_400 << "\n";
-    std::cout << "SDE_opt_epan_N3200_mse=" << mse_opt_3200 << "\n";
-    std::cout << "SDE_opt_epan_decay_ratio=" << (mse_opt_400 / mse_opt_3200) << "\n";
+    std::cout << "IID_opt_epan_N400_mse=" << mse_opt_400 << "\n";
+    std::cout << "IID_opt_epan_N3200_mse=" << mse_opt_3200 << "\n";
+    std::cout << "IID_opt_epan_decay_ratio=" << (mse_opt_400 / mse_opt_3200) << "\n";
 
-    // 6d. Finite-N polar variance N * E[|V_bar|^2] vs exact 2/(2-rho)
+    // 6d. Spatially homogeneous (k=0) interacting N-particle SDE on S^1:
+    //     First verify exact small-N values at d=2, rho=1.0 (NOT equal to linearized limit 2.0!):
+    double emp_n1 = simulate_polar_var(1.0, 1, 10000, 1000, 2092091ULL);
+    double emp_n2 = simulate_polar_var(1.0, 2, 200000, 2000, 2092092ULL);
+    double gibbs_n2 = 1.0 + bessel_I_int(1, 0.5) / bessel_I_int(0, 0.5);
+    std::cout << "SDE_polar_var_N1_rho10_emp=" << emp_n1 << "\n";
+    std::cout << "SDE_polar_var_N2_rho10_emp=" << emp_n2 << "\n";
+    std::cout << "SDE_polar_var_N2_rho10_gibbs=" << gibbs_n2 << "\n";
+
+    //     Next N=256 sweep vs linearized N->inf limit 2/(2-rho) (finite-N Gibbs values checked in check_all.py)
     double rhos[4] = {0.0, 0.5, 1.0, 1.5};
     for (int i = 0; i < 4; ++i) {
         double emp = simulate_polar_var(rhos[i], 256, 30000, 2000, 2092100ULL + i);
-        double exact = 2.0 / (2.0 - rhos[i]);
+        double lin_lim = 2.0 / (2.0 - rhos[i]);
         std::cout << "SDE_polar_var_rho" << static_cast<int>(rhos[i] * 10) << "_emp=" << emp << "\n";
-        std::cout << "SDE_polar_var_rho" << static_cast<int>(rhos[i] * 10) << "_exact=" << exact << "\n";
+        std::cout << "SDE_polar_var_rho" << static_cast<int>(rhos[i] * 10) << "_lin_limit=" << lin_lim << "\n";
     }
     return 0;
 }

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Theorem 2 (PC-2092): Subcritical N*R^d breakdown, exact Poisson neighbor
-limit, bias-variance AMISE optimal interaction radius R*(N), variational
-Epanechnikov kernel optimality in arbitrary dimension d>=2, and unified
-moderate-interaction scaling comparison map.
+"""Theorem 2 (PC-2092): Single-time static i.i.d. empirical-field variance and
+Poisson neighbor-count limit (heuristic motivation for N*R^d -> inf; NOT a
+proof of non-convergence of the interacting particle SDE), bias-variance AMISE
+optimal interaction radius R*(N), variational Epanechnikov kernel optimality in
+arbitrary dimension d>=2, and unified moderate-interaction scaling comparison map.
 
 Uses SymPy + 80-dps python-flint (arb) + mpmath.iv.
 Refuses python3 -O / PYTHONOPTIMIZE.
@@ -249,7 +250,7 @@ def verify_kernel_efficiency_arb() -> dict:
 
 def verify_scaling_regime_comparison() -> dict:
     # Unify scaling R_N = N^{-beta / d} (so m_N = N * R_N^d = N^{1 - beta}) across literature!
-    #   Critical (2604.05927 p.2 / #10895): beta < 1  (N * R^d -> inf)
+    #   Claimed/open moderate regime (#10895; 2604.05927 p.2 states only an expectation, not a proven limit): beta < 1 (N * R^d -> inf)
     #   Oelschlager (1985) weak limit:      beta < d / (d + 2)
     #   Chen-Holzinger-Huo (2311.01980):    beta < d / (2*(d + 2))
     #   FYK #9314 stopped path entropy:     beta < 1/2  (N * R^{2d} -> inf)
@@ -314,7 +315,7 @@ def verify_scaling_regime_comparison() -> dict:
 
 def main() -> None:
     res = {
-        "theorem": "Theorem 2 — Subcritical breakdown, AMISE optimal R*(N), Epanechnikov optimality, scaling map",
+        "theorem": "Theorem 2 — Static i.i.d. empirical-field variance, AMISE optimal R*(N), Epanechnikov optimality, scaling map",
         "problem": "PC-2092",
         "precision_dps": 84,
         "amise_and_poisson": verify_amise_and_poisson_sympy(),

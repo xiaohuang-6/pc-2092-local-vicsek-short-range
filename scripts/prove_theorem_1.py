@@ -287,9 +287,10 @@ def verify_nonlocal_to_local_stability_bounds() -> dict:
     assert sp.simplify(sp.diff(u, t) - (Lam * u + delta * Gf)) == 0
     assert sp.simplify(u.subs(t, 0)) == 0
 
-    # Verify exact lower-bound witness on T^d: J_0(x) = e_1 * cos(k . x)
+    # Verify convolution-defect lower-bound witness on T^d: J_0(x) = e_1 * cos(k . x)
     # For isotropic K with mu_2 = int y_1^2 K(y) dy, (K_R * J_0)(x) - J_0(x) = (K_hat(Rk) - 1) J_0(x)
-    #   = -(mu_2 / 2) R^2 |k|^2 J_0(x) + O(R^4) -> strictly Omega(R^2)
+    #   = -(mu_2 / 2) R^2 |k|^2 J_0(x) + O(R^4) -> Omega(R^2) for the convolution defect K_R*J_0 - J_0 only
+    #   (this does NOT by itself establish a lower bound on ||f_R - f||_inf).
     r, k, mu2 = sp.symbols("r k mu2", positive=True)
     # Taylor expansion of cos(R * k * y_1)
     y1 = sp.symbols("y1", real=True)
@@ -344,7 +345,7 @@ def verify_nonlocal_to_local_stability_bounds() -> dict:
         }
     return {
         "gronwall_ode_verified": True,
-        "omega_R2_witness_verified": True,
+        "convolution_defect_omega_R2_verified": True,
         "benchmark_T0p25_R0p1": bench,
     }
 

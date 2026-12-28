@@ -181,7 +181,7 @@ def build_audit() -> dict:
         {
             "source": "arXiv:2604.05927v1 (Bouin & Frouvelle, 2026)",
             "status": "manual_reading_only",
-            "note": "Primary card source. PDF p.1 prints 'Date: April 8, 2026.' with arXiv side-stamp '7 Apr 2026' (arXiv HTML LaTeXML rebuild prints 'August 24, 2026'). PDF refs place Hsu as [16] and Herau as [17] (swapped relative to HTML build numbering). Proves L^infty local Cauchy theory (Thm 1.1), H^{s,0} local well-posedness (Thm 1.2), and global stability below rho=d (Thm 1.3); leaves the N R^d -> inf moderate-interaction limit open.",
+            "note": "Primary card source. PDF p.1 prints 'Date: April 8, 2026.' with arXiv side-stamp '7 Apr 2026' (arXiv HTML LaTeXML rebuild prints 'August 24, 2026'). PDF refs place Hsu as [16] and Herau as [17] (swapped relative to HTML build numbering). Proves L^infty local Cauchy theory (Thm 1.1), H^{s,0} local well-posedness (Thm 1.2), and global stability below rho=d (Thm 1.3); p. 2 states only an expectation ('we expect') when N R_N^d -> inf, not a proven joint limit.",
         },
         {
             "source": "arXiv:1102.1325v1 (Bolley, Canizo & Carrillo, 2012)",
@@ -231,7 +231,7 @@ def build_audit() -> dict:
         {
             "source": "OpenRSI Physics Commons Issues #9314 (closed, AI-checked) & #10895 (open)",
             "status": "manual_reading_only",
-            "note": "#9314 proved N R^{2d} -> inf on the flat torus for smooth compactly supported kernels via stopped path entropy; #10895 addresses N R^d -> inf on T^d and R^d (d>=2) for smooth approximate-identity kernels with ||K_R||_inf <= C R^{-d}. Neither addresses non-smooth kernels, sharp alpha_d L^infty bounds, AMISE/Epanechnikov optimality, finite-R Fokker-Planck dispersion/Bessel shells, vMF bifurcation, or finite-N susceptibility.",
+            "note": "#9314 proved N R^{2d} -> inf on the flat torus for smooth compactly supported kernels via stopped path entropy; #10895 addresses N R^d -> inf on T^d and R^d (d>=2) for smooth approximate-identity kernels with ||K_R||_inf <= C R^{-d}. Neither addresses non-smooth kernels, sharp alpha_d L^infty bounds, AMISE/Epanechnikov optimality, finite-R Fokker-Planck dispersion/Bessel shells, vMF bifurcation, exact finite-N k=0 Gibbs polar-variance bounds, or linearized spatial mode-k fluctuation susceptibility.",
         },
     ]
 

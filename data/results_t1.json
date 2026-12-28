@@ -93,8 +93,8 @@
         }
       }
     },
-    "gronwall_ode_verified": true,
-    "omega_R2_witness_verified": true
+    "convolution_defect_omega_R2_verified": true,
+    "gronwall_ode_verified": true
   },
   "precision_dps": 84,
   "problem": "PC-2092",

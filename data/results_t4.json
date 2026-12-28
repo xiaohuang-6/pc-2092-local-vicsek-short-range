@@ -1,7 +1,181 @@
 {
+  "finite_N_polar_gibbs_bounds": {
+    "d2_N256_rho_sweep": {
+      "rho=0.0": {
+        "N": 256,
+        "d": 2,
+        "diff_exact_minus_limit": "0.0",
+        "exact_gibbs_N_E_Vbar2": "1.0",
+        "lb_simple": "1.0",
+        "lb_tight": "1.0",
+        "linearized_limit_d_over_d_minus_rho": "1.0",
+        "rho": "0.0"
+      },
+      "rho=0.5": {
+        "N": 256,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.002306319852",
+        "exact_gibbs_N_E_Vbar2": "1.331027013481206",
+        "lb_simple": "1.331018518518519",
+        "lb_tight": "1.331019522776573",
+        "linearized_limit_d_over_d_minus_rho": "1.333333333333333",
+        "rho": "0.5"
+      },
+      "rho=1.0": {
+        "N": 256,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.01535720676",
+        "exact_gibbs_N_E_Vbar2": "1.984642793240335",
+        "lb_simple": "1.984375",
+        "lb_tight": "1.98443579766537",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      },
+      "rho=1.5": {
+        "N": 256,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.1694821554",
+        "exact_gibbs_N_E_Vbar2": "3.830517844600905",
+        "lb_simple": "3.8125",
+        "lb_tight": "3.818867924528302",
+        "linearized_limit_d_over_d_minus_rho": "4.0",
+        "rho": "1.5"
+      }
+    },
+    "d2_rho1_finite_N_sequence": {
+      "N=1": {
+        "N": 1,
+        "d": 2,
+        "diff_exact_minus_limit": "-1.0",
+        "exact_gibbs_N_E_Vbar2": "1.0",
+        "lb_simple": "-2.0",
+        "lb_tight": "0.0",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      },
+      "N=1024": {
+        "N": 1024,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.003889193772",
+        "exact_gibbs_N_E_Vbar2": "1.996110806227606",
+        "lb_simple": "1.99609375",
+        "lb_tight": "1.99609756097561",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      },
+      "N=2": {
+        "N": 2,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.7575003874",
+        "exact_gibbs_N_E_Vbar2": "1.242499612580802",
+        "lb_simple": "0.0",
+        "lb_tight": "0.6666666666666667",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      },
+      "N=256": {
+        "N": 256,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.01535720676",
+        "exact_gibbs_N_E_Vbar2": "1.984642793240335",
+        "lb_simple": "1.984375",
+        "lb_tight": "1.98443579766537",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      },
+      "N=32": {
+        "N": 32,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.1103132848",
+        "exact_gibbs_N_E_Vbar2": "1.889686715214884",
+        "lb_simple": "1.875",
+        "lb_tight": "1.878787878787879",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      },
+      "N=8": {
+        "N": 8,
+        "d": 2,
+        "diff_exact_minus_limit": "-0.3373007853",
+        "exact_gibbs_N_E_Vbar2": "1.662699214722109",
+        "lb_simple": "1.5",
+        "lb_tight": "1.555555555555556",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.0"
+      }
+    },
+    "higher_d_checks": {
+      "d=3_rho=1.5_N=16": {
+        "N": 16,
+        "d": 3,
+        "diff_exact_minus_limit": "-0.1996646948",
+        "exact_gibbs_N_E_Vbar2": "1.80033530520854",
+        "lb_simple": "1.75",
+        "lb_tight": "1.764705882352941",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.5"
+      },
+      "d=3_rho=1.5_N=2": {
+        "N": 2,
+        "d": 3,
+        "diff_exact_minus_limit": "-0.7588994998",
+        "exact_gibbs_N_E_Vbar2": "1.241100500244403",
+        "lb_simple": "0.0",
+        "lb_tight": "0.6666666666666667",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.5"
+      },
+      "d=3_rho=1.5_N=256": {
+        "N": 256,
+        "d": 3,
+        "diff_exact_minus_limit": "-0.0153628465",
+        "exact_gibbs_N_E_Vbar2": "1.984637153499198",
+        "lb_simple": "1.984375",
+        "lb_tight": "1.98443579766537",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "1.5"
+      },
+      "d=4_rho=2.0_N=16": {
+        "N": 16,
+        "d": 4,
+        "diff_exact_minus_limit": "-0.200054631",
+        "exact_gibbs_N_E_Vbar2": "1.799945368975431",
+        "lb_simple": "1.75",
+        "lb_tight": "1.764705882352941",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "2.0"
+      },
+      "d=4_rho=2.0_N=2": {
+        "N": 2,
+        "d": 4,
+        "diff_exact_minus_limit": "-0.7598062761",
+        "exact_gibbs_N_E_Vbar2": "1.24019372387009",
+        "lb_simple": "0.0",
+        "lb_tight": "0.6666666666666667",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "2.0"
+      },
+      "d=4_rho=2.0_N=256": {
+        "N": 256,
+        "d": 4,
+        "diff_exact_minus_limit": "-0.01536661299",
+        "exact_gibbs_N_E_Vbar2": "1.98463338701416",
+        "lb_simple": "1.984375",
+        "lb_tight": "1.98443579766537",
+        "linearized_limit_d_over_d_minus_rho": "2.0",
+        "rho": "2.0"
+      }
+    },
+    "hs_vs_bessel_n2_residual": "2.5737788e-85",
+    "sympy_riccati_lower_defect": "s**4*(-2*d**2 - 4*d + s**2)/(d**4*(d + 2)**2)",
+    "sympy_riccati_upper_defect": "s**2/d**2",
+    "sympy_simple_gap": "d**2*rho/(N_s*(d - rho)**3)",
+    "sympy_tight_gap": "d**2*rho/(N_s*d**3 - 3*N_s*d**2*rho + 3*N_s*d*rho**2 - N_s*rho**3 + d*rho**2 - rho**3)"
+  },
   "finite_N_spatial_mode_lyapunov_d2": {
+    "interpretation": "Linearized fluctuating-hydrodynamics (Ornstein-Uhlenbeck) stationary covariances; NOT exact finite-N expectations of the nonlinear interacting SDE (for k=0, see finite_N_polar_gibbs_bounds for the exact finite-N Gibbs law and O(1/N) error bound).",
     "spatial_mode_table_d2": {
-      "k0_rho1p5_exact": {
+      "k0_rho1p5_linearized_limit": {
         "Khat": 1.0,
         "N_E_J_k_sq": 4.0,
         "N_E_Jpar_k_sq": 2.0,
@@ -49,7 +223,7 @@
   },
   "precision_dps": 84,
   "problem": "PC-2092",
-  "theorem": "Theorem 4 \u2014 d-dimensional vMF bifurcation and finite-N polar / spatial mode-k fluctuation variance",
+  "theorem": "Theorem 4 \u2014 d-dimensional vMF bifurcation, exact finite-N k=0 Gibbs polar-variance bound, and linearized spatial mode-k fluctuation variance",
   "vmf_bifurcation_sympy": {
     "A_d_taylor_coeffs": {
       "c1": "1/d",
@@ -58,11 +232,12 @@
       "c7": "-(5*d + 12)/(d**4*(d + 2)**2*(d + 4)*(d + 6))"
     },
     "d3_matches_langevin_to_k7": true,
-    "finite_N_polar_variance_formula": "N * E[|V_bar|^2] = d / (d - rho) (for rho < d)",
     "landau_F_coeffs": {
       "kappa2": "-eps/(2*d*(d + eps))",
       "kappa4": "1/(4*d**2*(d + 2))"
     },
+    "polar_variance_finite_N_bound": "d/(d - rho) - d^2*rho / (N*(d - rho)^3) < N * E[|V_bar|^2] < d/(d - rho) for all N >= 1, d >= 2, 0 < rho < d (equals 1 at rho = 0)",
+    "polar_variance_linearized_limit": "lim_{N->inf} N * E[|V_bar|^2] = d / (d - rho) (for 0 <= rho < d; NOT exact at finite N for rho > 0)",
     "rho_minus_d_coeffs": {
       "k2": "1/(d + 2)",
       "k4": "-1/((d + 2)**2*(d + 4))"
